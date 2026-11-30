@@ -89,7 +89,7 @@
   /* ミッション */
   .mc{background:var(--deep);border-radius:6px;padding:12px;margin-top:12px;border:3px solid #d9bf8c}
   .badge{display:inline-block;font-size:12px;padding:1px 8px;border:2px solid var(--line);border-radius:3px;margin:0 4px 6px 0}
-  .b-s{background:#c9f5c2} .b-m{background:#ffe88a} .b-l{background:#ffc2b5}
+  .b-h{background:#e7d4ff} .b-s{background:#c9f5c2} .b-m{background:#ffe88a} .b-l{background:#ffc2b5}
   .b-g{background:#d6ecff}
   .mc .txt{font-size:18px;line-height:1.5}
   .mc .why{font-size:13px;color:var(--sub);margin-top:6px}
@@ -204,7 +204,7 @@
       <div id="todayList"></div>
       <div class="sub" style="margin-top:16px;font-weight:700">もっとやる？ ミッションを追加</div>
       <div class="addRow">
-        <button data-add="s">＋小 10pt</button><button data-add="m">＋中 20pt</button><button data-add="l">＋大 40pt</button>
+        <button data-add="h">＋1分</button><button data-add="s">＋小</button><button data-add="m">＋中</button><button data-add="l">＋大</button>
       </div>
     </div>
     <button class="btn" id="submit" disabled>今日の報告をする</button>
@@ -300,8 +300,8 @@
 <script src="missions.js"></script>
 <script>
 /* ================= 基本データ ================= */
-const PTS = {s:10, m:20, l:40};
-const LV_NAME = {s:"小", m:"中", l:"大"};
+const PTS = {h:10, s:10, m:20, l:40};
+const LV_NAME = {h:"1分習慣", s:"小", m:"中", l:"大"};
 const GENRE = {undefined:"社員", k:"お客さん", f:"家族", j:"自分磨き"};
 
 const TITLES = [
@@ -467,8 +467,10 @@ function pick(lv, avoid=[]){
   return i;
 }
 function ensureDay(key){
-  if(!D.days[key]) D.days[key] = {list:["s","m","l"].map(lv=>({lv, i:pick(lv), r:null})), done:false, gain:0};
-  return D.days[key];
+  if(!D.days[key]) D.days[key] = {list:["h","s","m","l"].map(lv=>({lv, i:pick(lv), r:null})), done:false, gain:0};
+  const d = D.days[key];
+  if(!d.done && !d.list.some(it=>it.lv==="h")) d.list.unshift({lv:"h", i:pick("h"), r:null}); // 前のバージョンで作った日にも1分習慣を足す
+  return d;
 }
 const titleIdx = p => { let k=0; TITLES.forEach((t,i)=>{ if(p>=t[0]) k=i; }); return k; };
 
