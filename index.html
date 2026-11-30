@@ -11,146 +11,153 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>カリスマ社長への道</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#101826; --card:#182338; --line:#2a3956; --ink:#f3efe4; --sub:#a9b3c6;
-    --gold:#d8b45a; --gold2:#f1d78f; --good:#6fcf97; --deep:#0d1420;
+    --ink:#3a2410; --sub:#7a5a3a; --paper:#fff6dc; --paper2:#ffe9b0; --line:#5b3a1e;
+    --gold:#f0a818; --red:#d9412f; --good:#3fae49; --deep:#fffdf4;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.6}
-  body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-  .wrap{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+  html,body{margin:0;color:var(--ink);
+    font-family:"DotGothic16","Hiragino Sans","Hiragino Kaku Gothic ProN",monospace;line-height:1.6}
+  body{background:#78d257;background-size:48px 48px;image-rendering:pixelated;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  .wrap{max-width:520px;margin:0 auto;padding:14px 14px 40px}
   .hidden{display:none!important}
-  h2{font-size:18px;margin:0 0 4px}
+  h2{font-size:19px;margin:0 0 4px;font-weight:400;letter-spacing:.04em}
   .sub{color:var(--sub);font-size:14px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
-  button{font:inherit;cursor:pointer;border:none}
-  .btn{display:block;width:100%;padding:16px;border-radius:12px;font-size:18px;font-weight:700;
-    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a05;margin-top:8px}
-  .btn:disabled{opacity:.35}
-  .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);font-size:16px;padding:12px}
-  .btn.small{padding:10px;font-size:15px}
-  .day{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.05em}
+  b{font-weight:400}
+  .card{background:var(--paper);border:4px solid var(--line);border-radius:6px;padding:14px;margin-bottom:16px;
+    box-shadow:inset 0 0 0 3px var(--paper2),0 6px 0 rgba(58,36,16,.35)}
+  button{font:inherit;cursor:pointer;border:none;color:var(--ink)}
+  .btn{display:block;width:100%;padding:14px;border-radius:6px;font-size:19px;letter-spacing:.08em;
+    background:#ffcf3f;border:3px solid var(--line);box-shadow:inset 0 -4px 0 #f0a818,0 5px 0 var(--line);margin-top:10px}
+  .btn:active{transform:translateY(4px);box-shadow:inset 0 -4px 0 #f0a818,0 1px 0 var(--line)}
+  .btn:disabled{opacity:.45}
+  .btn.ghost{background:#fff;box-shadow:inset 0 -4px 0 #e9dcc0,0 5px 0 var(--line);font-size:16px;padding:11px}
+  .btn.small{padding:10px;font-size:16px}
+  .day{font-size:14px;color:var(--red);letter-spacing:.05em}
 
-  /* 相棒モンスター */
-  .monCard{text-align:center;padding:14px 16px 16px;position:relative;
-    background:radial-gradient(ellipse at 50% 40%,#22304d 0%,var(--card) 70%)}
-  .monCard .fam{font-size:12px;color:var(--sub)}
-  .monCard .mname{font-size:24px;font-weight:800;color:var(--gold2);line-height:1.3}
-  .monCard .mlv{font-size:14px;color:var(--sub)}
-  .monCard .mlv b{color:var(--ink);font-size:18px}
-  .monStage{width:220px;height:220px;margin:0 auto;cursor:pointer}
-  .partnerTag{position:absolute;left:14px;top:12px;font-size:11px;font-weight:700;color:#241a05;background:var(--gold);border-radius:20px;padding:1px 8px}
-  .bubble{position:absolute;left:50%;top:44px;transform:translateX(-50%);background:#fff;color:#222;
-    font-size:14px;font-weight:700;padding:8px 14px;border-radius:14px;white-space:nowrap;
-    box-shadow:0 4px 12px rgba(0,0,0,.3);transition:opacity .3s;pointer-events:none;z-index:2}
-  .bubble:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff}
-  .gauge{height:10px;background:var(--deep);border-radius:5px;overflow:hidden;margin:8px 0 4px}
-  .gauge i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .8s}
-  .gauge.exp i{background:linear-gradient(90deg,#5fb8ff,#9fe3ff)}
+  /* 平原 */
+  .scene{position:relative;border:4px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:0;
+    box-shadow:0 6px 0 rgba(58,36,16,.35);background:#7dcfff}
+  #field{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:pointer}
+  .logo{position:absolute;left:8px;top:6px;font-size:15px;color:#fff;letter-spacing:.08em;
+    text-shadow:2px 0 0 var(--line),-2px 0 0 var(--line),0 2px 0 var(--line),0 -2px 0 var(--line),2px 2px 0 var(--line)}
+  .monInfo{margin-top:-4px;border-top-left-radius:0;border-top-right-radius:0}
+  .monInfo .row{display:flex;align-items:baseline;gap:8px}
+  .monInfo .mname{font-size:22px;color:var(--ink)}
+  .monInfo .mlv{font-size:16px;color:var(--red)}
+  .monInfo .fam{font-size:12px;color:var(--sub);margin-left:auto}
+  .bubble{position:absolute;left:50%;top:22%;transform:translateX(-50%);background:#fff;color:var(--ink);
+    font-size:14px;padding:6px 12px;border:3px solid var(--line);border-radius:4px;white-space:nowrap;
+    transition:opacity .3s;pointer-events:none;z-index:2}
+  .bubble:after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-6px;border:6px solid transparent;border-top:7px solid var(--line)}
+  .gauge{height:14px;background:#3a2410;border:2px solid var(--line);border-radius:3px;padding:2px;margin:6px 0 3px}
+  .gauge i{display:block;height:100%;background:repeating-linear-gradient(90deg,#ffb52e 0 6px,#ffd76a 6px 8px);transition:width .8s steps(10)}
+  .gauge.exp i{background:repeating-linear-gradient(90deg,#3fa7ff 0 6px,#8fd3ff 6px 8px)}
   .next{font-size:13px;color:var(--sub)}
-  svg .bob{animation:bob 2.4s ease-in-out infinite}
-  svg .wob{animation:wob 2.2s ease-in-out infinite;transform-origin:100px 180px}
-  svg .wobfast{animation:wob .35s ease-in-out infinite;transform-origin:100px 180px}
-  svg .spin{animation:spin 14s linear infinite;transform-origin:100px 115px}
-  svg .twk{animation:twk 1.6s ease-in-out infinite}
-  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-  @keyframes wob{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-7deg)}86%{transform:rotate(6deg)}93%{transform:rotate(-3deg)}}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  @keyframes twk{0%,100%{opacity:.2}50%{opacity:1}}
+  canvas.spr{image-rendering:pixelated;width:100%;height:100%;display:block}
+  .bobc{animation:bob 1s steps(2) infinite}
+  .shake{animation:shake .3s steps(3) infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4%)}}
+  @keyframes shake{0%{transform:translateX(-4%)}50%{transform:translateX(4%)}100%{transform:translateX(-4%)}}
 
-  /* 社長の称号 */
-  .rank{display:flex;align-items:center;gap:12px;padding:12px 16px}
-  .rank .crown{font-size:28px}
+  /* 称号 */
+  .rank{display:flex;align-items:center;gap:12px;padding:10px 14px}
+  .rank .crown{font-size:30px}
   .rank .rt{flex:1}
-  .rank .title{font-size:19px;font-weight:800;color:var(--gold2)}
+  .rank .title{font-size:20px;color:var(--red)}
   .rank .pts{font-size:13px;color:var(--sub)}
 
   /* ミッション */
-  .mc{background:var(--deep);border-radius:12px;padding:14px;margin-top:12px;border:1px solid var(--line)}
-  .badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;margin:0 4px 6px 0}
-  .b-s{background:#1f3b2c;color:#8fe0b0} .b-m{background:#3a3214;color:var(--gold2)} .b-l{background:#3d1f22;color:#f3a99b}
-  .b-g{background:#1d2a44;color:#9fc3ff}
-  .mc .txt{font-size:18px;font-weight:700;line-height:1.5}
+  .mc{background:var(--deep);border-radius:6px;padding:12px;margin-top:12px;border:3px solid #d9bf8c}
+  .badge{display:inline-block;font-size:12px;padding:1px 8px;border:2px solid var(--line);border-radius:3px;margin:0 4px 6px 0}
+  .b-s{background:#c9f5c2} .b-m{background:#ffe88a} .b-l{background:#ffc2b5}
+  .b-g{background:#d6ecff}
+  .mc .txt{font-size:18px;line-height:1.5}
   .mc .why{font-size:13px;color:var(--sub);margin-top:6px}
-  .yn{display:flex;gap:8px;margin-top:12px}
-  .yn button{flex:1;padding:13px 4px;border-radius:10px;font-size:16px;font-weight:700;background:#1a2538;color:var(--sub);border:1px solid var(--line)}
-  .yn button.on.y{background:var(--good);color:#0b2416;border-color:var(--good)}
-  .yn button.on.n{background:#4a2b2b;color:#ffd2ca;border-color:#7a4040}
+  .yn{display:flex;gap:8px;margin-top:10px}
+  .yn button{flex:1;padding:11px 4px;border-radius:6px;font-size:17px;background:#fff;border:3px solid var(--line);box-shadow:0 4px 0 var(--line)}
+  .yn button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+  .yn button.on.y{background:#6fdc78}
+  .yn button.on.n{background:#ff9d8c}
   .swap{background:none;color:var(--sub);font-size:13px;margin-top:8px;padding:4px 0;text-decoration:underline}
   .mc.locked .yn,.mc.locked .swap{display:none}
-  .res{font-size:14px;font-weight:700;margin-top:8px}
+  .res{font-size:15px;margin-top:8px}
   .addRow{display:flex;gap:8px;margin-top:8px}
-  .addRow button{flex:1;padding:12px 4px;border-radius:10px;font-size:15px;font-weight:700;background:transparent;border:1px dashed var(--gold);color:var(--gold)}
+  .addRow button{flex:1;padding:10px 4px;border-radius:6px;font-size:15px;background:#fff8e0;border:3px dashed var(--line)}
 
   /* クエスト */
-  .weekly{border:2px solid var(--gold);background:linear-gradient(180deg,#2a2412,#182338)}
-  .weekly .wq{font-size:19px;font-weight:800;margin:6px 0 4px;line-height:1.5}
-  .q{padding:10px 0;border-bottom:1px solid var(--line)}
+  .weekly{background:#fff0a8;box-shadow:inset 0 0 0 3px #ffe066,0 6px 0 rgba(58,36,16,.35)}
+  .weekly .wq{font-size:19px;margin:6px 0 4px;line-height:1.5}
+  .q{padding:10px 0;border-bottom:2px dashed #d9bf8c}
   .q:last-child{border-bottom:none}
-  .q .qt{display:flex;justify-content:space-between;font-size:15px;font-weight:700}
-  .q .qt span{color:var(--sub);font-weight:400;font-size:13px}
-  .q .rw{font-size:12px;color:var(--gold)}
+  .q .qt{display:flex;justify-content:space-between;font-size:15px}
+  .q .qt span{color:var(--sub);font-size:13px}
+  .q .rw{font-size:12px;color:var(--red)}
 
   /* 牧場 */
   .box{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-  .box .p{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:4px 2px 8px;text-align:center;font-size:11px;cursor:pointer;position:relative}
-  .box .p.partner{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
-  .box .p.pick{border-color:#ff8fd0;box-shadow:0 0 0 2px #ff8fd0 inset}
-  .box .p b{display:block;font-size:12px;color:var(--gold2);line-height:1.3}
-  .box .p .tag{position:absolute;left:4px;top:4px;font-size:10px;font-weight:700;background:var(--gold);color:#241a05;border-radius:10px;padding:0 6px}
-  .box svg{width:100%;height:auto}
-  .fuseBar{background:#3a1f3a;border:1px solid #ff8fd0;border-radius:10px;padding:8px 10px;font-size:14px;margin-top:10px;display:flex;align-items:center;gap:8px}
+  .box .p{background:#8fe06a;border:3px solid var(--line);border-radius:6px;padding:4px 2px 6px;text-align:center;font-size:12px;cursor:pointer;position:relative;
+    background-image:linear-gradient(#9ee7ff 0 38%,#8fe06a 38%)}
+  .box .p .im{width:72%;margin:4px auto 0;aspect-ratio:1}
+  .box .p.partner{box-shadow:0 0 0 3px #ffcf3f}
+  .box .p.pick{box-shadow:0 0 0 3px #ff6fb5}
+  .box .p b{display:block;font-size:12px;color:var(--ink);background:rgba(255,246,220,.9);margin:2px 4px 0;border-radius:3px;line-height:1.4}
+  .box .p .tag{position:absolute;left:3px;top:3px;font-size:10px;background:#ffcf3f;border:2px solid var(--line);border-radius:3px;padding:0 4px;z-index:1}
+  .fuseBar{background:#ffd6ef;border:3px solid var(--line);border-radius:6px;padding:8px 10px;font-size:14px;margin-top:10px;display:flex;align-items:center;gap:8px}
   .fuseBar span{flex:1}
-  .fuseBar button{background:transparent;color:#ffb3e0;border:1px solid #ffb3e0;border-radius:8px;padding:4px 10px;font-size:13px}
+  .fuseBar button{background:#fff;border:2px solid var(--line);border-radius:4px;padding:4px 10px;font-size:13px}
 
   /* 報告後 */
-  .celebrate{text-align:center;padding:22px 16px}
-  .celebrate .big{font-size:40px;font-weight:800;color:var(--gold2)}
+  .celebrate{text-align:center;padding:18px 14px}
+  .celebrate .big{font-size:42px;color:var(--red)}
   .celebrate .msg{font-size:16px;margin-top:4px}
-  .levelup{border:2px solid var(--gold);background:linear-gradient(180deg,#2c2614,#182338)}
-  .levelup .lu{font-size:15px;color:var(--gold);font-weight:700;letter-spacing:.2em}
-  .kokoroe{font-size:17px;font-weight:700;line-height:1.7}
+  .levelup{background:#fff0a8}
+  .levelup .lu{font-size:15px;color:var(--red);letter-spacing:.2em}
+  .kokoroe{font-size:18px;line-height:1.7}
 
   .stats{display:flex;text-align:center}
   .stats div{flex:1}
-  .stats b{display:block;font-size:24px;color:var(--gold2)}
+  .stats b{display:block;font-size:26px;color:var(--red)}
   .stats span{font-size:12px;color:var(--sub)}
-  .dots{display:flex;gap:5px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-  .dots i{width:16px;height:16px;border-radius:4px;background:var(--deep);border:1px solid var(--line)}
-  .dots i.l1{background:#5b4c22} .dots i.l2{background:#9c7f35} .dots i.l3{background:var(--gold2)}
-  .ladder .r{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .dots{display:flex;gap:4px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+  .dots i{width:16px;height:16px;background:#efe3c4;border:2px solid #c9b28a}
+  .dots i.l1{background:#c9f5c2} .dots i.l2{background:#6fdc78} .dots i.l3{background:#2f9e3a}
+  .ladder .r{display:flex;justify-content:space-between;padding:8px 0;border-bottom:2px dashed #d9bf8c;font-size:15px}
   .ladder .r:last-child{border-bottom:none}
-  .ladder .r.got{color:var(--gold2);font-weight:700}
-  .ladder .r.no{color:#5d6a82}
-  .note{font-size:12px;color:var(--sub);text-align:center;margin-top:16px}
+  .ladder .r.got{color:var(--red)}
+  .ladder .r.no{color:#b9a483}
+  .note{font-size:12px;color:#fff;text-align:center;margin-top:16px;text-shadow:1px 1px 0 var(--line)}
 
-  /* 演出・モーダル */
-  #ov{position:fixed;inset:0;background:rgba(6,10,18,.95);z-index:50;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;padding:24px;text-align:center;overflow:auto}
-  #ov .l1{font-size:18px;font-weight:700;min-height:28px;white-space:pre-line}
-  #ov .l2{font-size:21px;font-weight:800;color:var(--gold2);min-height:60px;margin-top:6px;white-space:pre-line}
-  #ov .stage{width:250px;height:250px;display:flex;align-items:center;justify-content:center}
-  #ov .btns{width:100%;max-width:320px}
+  /* 演出・ウィンドウ */
+  #ov{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto;
+    background:linear-gradient(#5ec3ff 0 55%,#78d257 55%)}
+  #ov .win{width:100%;max-width:380px;background:var(--paper);border:4px solid var(--line);border-radius:6px;padding:16px;text-align:center;
+    box-shadow:inset 0 0 0 3px var(--paper2),0 8px 0 rgba(58,36,16,.4)}
+  #ov .l1{font-size:18px;min-height:26px;white-space:pre-line}
+  #ov .l2{font-size:20px;color:var(--red);min-height:56px;margin-top:6px;white-space:pre-line}
+  #ov .stage{width:210px;height:210px;margin:6px auto;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle,#fff8d8 0 45%,transparent 46%)}
   #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60}
-  #flash.go{animation:flash 1s ease-out}
+  #flash.go{animation:flash 1s steps(5)}
   @keyframes flash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
-  @keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
-  .pop{animation:pop .5s ease-out both}
+  @keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+  .pop{animation:pop .5s steps(4) both}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <!-- 相棒 -->
-  <div class="card monCard">
-    <div class="partnerTag">相棒</div>
+  <div class="scene">
+    <canvas id="field" width="192" height="128"></canvas>
+    <div class="logo">カリスマ社長への道</div>
     <div class="bubble" id="bubble" style="opacity:0"></div>
-    <div class="fam" id="mFam"></div>
-    <div class="monStage" id="monStage"></div>
-    <div class="mname" id="mName"></div>
-    <div class="mlv" id="mLv"></div>
+  </div>
+  <div class="card monInfo">
+    <div class="row"><span class="mname" id="mName"></span><span class="mlv" id="mLv"></span><span class="fam" id="mFam"></span></div>
     <div class="gauge exp"><i id="mGauge"></i></div>
     <div class="next" id="mNext"></div>
   </div>
@@ -250,12 +257,12 @@
   <p class="note">記録はこのスマホの中に保存されます。<br>ホーム画面のアイコンから開いてください。</p>
 </div>
 
-<div id="ov" class="hidden">
+<div id="ov" class="hidden"><div class="win">
   <div class="l1" id="ovL1"></div>
   <div class="stage" id="ovStage"></div>
   <div class="l2" id="ovL2"></div>
   <div class="btns" id="ovBtns"></div>
-</div>
+</div></div>
 <div id="flash"></div>
 
 <script src="missions.js"></script>
@@ -575,7 +582,7 @@ function drawEgg(m){
   </g>${f.rare ? sparkle(40,70,9,0)+sparkle(160,60,7,.6)+sparkle(165,150,8,1.1) : ""}`;
 }
 
-function drawMon(m){
+function drawMon(m, sprite=false){
   const f = FAM[m.fam], p = m.parts, st = m.stage, uid = "u"+(++UID);
   const S = [null,{cy:134,rx:40,ry:36},{cy:128,rx:48,ry:44},{cy:122,rx:55,ry:51},{cy:120,rx:58,ry:54}][st];
   const {cy, rx, ry} = S, ty = cy-ry;
@@ -587,7 +594,7 @@ function drawMon(m){
     : `<rect x="${100-rx}" y="${ty}" width="${rx*2}" height="${ry*2}" rx="${rx*.62}" ${a}/>`;
   let back = "", front = "";
 
-  if(st===4){
+  if(st===4 && !sprite){
     let rays = ""; for(let i=0;i<12;i++) rays += `<path d="M100 115 L94 18 L106 18Z" fill="${f.c}" opacity=".22" transform="rotate(${i*30} 100 115)"/>`;
     back += `<circle cx="100" cy="115" r="92" fill="url(#${uid}g)"/><g class="spin">${rays}</g>`;
   }
@@ -657,22 +664,166 @@ function drawMon(m){
               <circle cx="0" cy="-8" r="3.5" fill="#e74c3c"/><circle cx="-20" cy="-19" r="3" fill="#fff3b0"/><circle cx="20" cy="-19" r="3" fill="#fff3b0"/><circle cx="0" cy="-25" r="3" fill="#fff3b0"/></g>`;
   }
   const spark = (m.shiny || st===4 || f.rare) ? sparkle(38,60,9,0)+sparkle(165,48,7,.5)+sparkle(170,140,8,1)+sparkle(30,150,6,.8) : "";
-  const filter = m.shiny ? `style="filter:hue-rotate(150deg) saturate(1.2)"` : "";
+  const filter = (m.shiny && !sprite) ? `style="filter:hue-rotate(150deg) saturate(1.2)"` : "";
   const grad = f.grad ? `<linearGradient id="${uid}r" x1="0" y1="0" x2="1" y2="1">${f.grad.map((c,i)=>`<stop offset="${i/(f.grad.length-1)}" stop-color="${c}"/>`).join("")}</linearGradient>` : "";
   return `<defs><clipPath id="${uid}c">${geom("")}</clipPath>${grad}
     <radialGradient id="${uid}g"><stop offset="0" stop-color="${f.c}" stop-opacity=".75"/><stop offset="1" stop-color="${f.c}" stop-opacity="0"/></radialGradient></defs>
     <ellipse cx="100" cy="${cy+ry+8}" rx="${rx*.8}" ry="6" fill="#000" opacity=".3"/>
     <g ${filter}>${back}<g class="bob">${accEl}${body}${front}</g></g>${spark}`;
 }
-function svgOf(m, extraCls=""){
-  return `<svg viewBox="0 0 200 200" width="100%" height="100%" class="${extraCls}">${m.stage===0 ? drawEgg(m) : drawMon(m)}</svg>`;
+function svgOf(m, sprite=false){
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">${m.stage===0 ? drawEgg(m) : drawMon(m, sprite)}</svg>`;
 }
+
+/* ================= ドット絵化 ================= */
+// SVGを小さく描いてから、ふちを1ドットの黒線にして、拡大表示はボケさせない
+const SPR = new Map(), REQ = new Map();
+function sprKey(m, res){
+  const crack = m.stage===0 ? (m.exp/EGG_EXP > .75 ? 2 : m.exp/EGG_EXP > .4 ? 1 : 0) : 0;
+  return [m.fam, m.stage, m.parts ? Object.values(m.parts).join("") : "-", m.shiny?1:0, crack, res].join("_");
+}
+function hueShift(a){ // キラ色：色相を回す
+  for(let i=0;i<a.length;i+=4){
+    if(!a[i+3]) continue;
+    let r=a[i]/255,g=a[i+1]/255,b=a[i+2]/255; const mx=Math.max(r,g,b), mn=Math.min(r,g,b); let h=0,s=0; const l=(mx+mn)/2;
+    if(mx!==mn){ const d=mx-mn; s=l>.5?d/(2-mx-mn):d/(mx+mn);
+      h = mx===r ? (g-b)/d+(g<b?6:0) : mx===g ? (b-r)/d+2 : (r-g)/d+4; h/=6; }
+    if(s<.15) continue;
+    h=(h+150/360)%1;
+    const q=l<.5?l*(1+s):l+s-l*s, p=2*l-q, f=t=>{ t=(t+1)%1; return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p; };
+    a[i]=f(h+1/3)*255; a[i+1]=f(h)*255; a[i+2]=f(h-1/3)*255;
+  }
+}
+function loadSprite(m, res){
+  const k = sprKey(m, res);
+  if(SPR.has(k)) return Promise.resolve(SPR.get(k));
+  if(REQ.has("p"+k)) return REQ.get("p"+k);
+  const p = new Promise(ok => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas"); c.width = c.height = res;
+      const x = c.getContext("2d"); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
+      x.drawImage(img, 0, 0, res, res);
+      const d = x.getImageData(0,0,res,res), a = d.data;
+      for(let i=3;i<a.length;i+=4) a[i] = a[i] < 110 ? 0 : 255;
+      if(m.shiny) hueShift(a);
+      const o = new Uint8ClampedArray(a);
+      const op = (X,Y) => X>=0 && Y>=0 && X<res && Y<res && a[(Y*res+X)*4+3];
+      for(let y=0;y<res;y++) for(let X=0;X<res;X++){
+        const i = (y*res+X)*4;
+        if(!a[i+3] && (op(X-1,y)||op(X+1,y)||op(X,y-1)||op(X,y+1))){ o[i]=43; o[i+1]=29; o[i+2]=20; o[i+3]=255; }
+      }
+      x.putImageData(new ImageData(o,res,res),0,0);
+      SPR.set(k, c); ok(c);
+    };
+    img.onerror = () => ok(null);
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgOf(m, true));
+  });
+  REQ.set("p"+k, p);
+  return p;
+}
+const spriteNow = (m,res) => { const s = SPR.get(sprKey(m,res)); if(!s) loadSprite(m,res); return s || null; };
+// 画面に置くドット絵。res＝ドットの細かさ
+function pic(m, res=48, cls=""){
+  const k = sprKey(m,res); REQ.set(k, clone(m));
+  return `<canvas class="spr ${cls}" data-k="${k}" width="${res}" height="${res}"></canvas>`;
+}
+function paintSprites(){
+  document.querySelectorAll("canvas.spr:not([data-p])").forEach(c => {
+    c.dataset.p = 1;
+    const m = REQ.get(c.dataset.k); if(!m) return;
+    loadSprite(m, c.width).then(s => { if(s){ const x = c.getContext("2d"); x.clearRect(0,0,c.width,c.height); x.drawImage(s,0,0); } });
+  });
+}
+new MutationObserver(paintSprites).observe(document.body, {childList:true, subtree:true});
+
+/* ================= 平原（ドット絵の背景） ================= */
+const FW = 192, FH = 128, GROUND = 70;
+function seeded(s){ return () => (s = (s*16807) % 2147483647) / 2147483647; }
+const BG = (() => {
+  const c = document.createElement("canvas"); c.width = FW; c.height = FH;
+  const x = c.getContext("2d"), r = seeded(7);
+  const px = (X,Y,w,h,col) => { x.fillStyle = col; x.fillRect(X,Y,w,h); };
+  ["#4fb8ff","#5ec0ff","#6ec8ff","#80d0ff","#93d9ff","#a8e2ff"].forEach((col,i)=>px(0,i*9,FW,9,col));
+  px(0,54,FW,20,"#b8e9ff");
+  // 太陽
+  for(let y=-9;y<=9;y++) for(let X=-9;X<=9;X++){ const d = X*X+y*y; if(d<=81) px(166+X,16+y,1,1, d<=56 ? "#ffe45c" : "#fff3a0"); }
+  // 遠くの山
+  const peaks = [[20,30],[62,22],[108,34],[150,24],[190,30]];
+  for(let X=0;X<FW;X++){ let h = 0; peaks.forEach(([p,ht])=>{ h = Math.max(h, ht - Math.abs(X-p)*0.75); });
+    if(h>0){ px(X, GROUND-h, 1, h, "#86a9e8"); if(h>18) px(X, GROUND-h, 1, Math.min(4,h-18), "#ffffff"); } }
+  // 丘
+  for(let X=0;X<FW;X++){ const h = Math.round(9 + 5*Math.sin(X/18) + 3*Math.sin(X/7+1)); px(X, GROUND-h, 1, h, "#5fc24a"); px(X, GROUND-h, 1, 1, "#7fd860"); }
+  // 地面
+  px(0,GROUND,FW,FH-GROUND,"#74d052");
+  for(let i=0;i<520;i++){ const X = Math.floor(r()*FW), Y = GROUND + Math.floor(r()*(FH-GROUND)); px(X,Y,1,1, r()<.55 ? "#62bd43" : "#8fe36c"); }
+  // 道
+  for(let Y=GROUND;Y<FH;Y++){ const t = (Y-GROUND)/(FH-GROUND), w = Math.round(6 + t*34), cx = Math.round(118 + Math.sin(t*3)*10 + t*8);
+    px(cx-w/2, Y, w, 1, "#ecd193"); if(Y%3===0) px(cx-w/2+Math.floor(r()*w), Y, 1, 1, "#d6b673"); }
+  // 木
+  const tree = (X,Y,s) => {
+    px(X-1, Y-3*s, 2*s, 4*s, "#8a5a2b");
+    for(let y=-6*s;y<=0;y++) for(let dx=-5*s;dx<=5*s;dx++){ if(dx*dx/(25*s*s) + (y+3*s)*(y+3*s)/(9*s*s) <= 1){
+      px(X+dx, Y-3*s+y-2*s, 1, 1, (dx<-s && y<-3*s) ? "#56c25a" : (dx>2*s || y>-s) ? "#237a32" : "#2f9a3e"); } }
+  };
+  tree(14,GROUND+2,1); tree(30,GROUND-2,1); tree(176,GROUND+1,1); tree(160,GROUND-3,1); tree(8,GROUND+24,2); tree(184,GROUND+30,2);
+  // 花
+  for(let i=0;i<40;i++){ const X = Math.floor(r()*FW), Y = GROUND+6+Math.floor(r()*(FH-GROUND-8)); const col = ["#ff6b6b","#fff36b","#ffffff","#ff9de2"][i%4];
+    px(X,Y,1,1,col); px(X-1,Y+1,1,1,col); px(X+1,Y+1,1,1,col); px(X,Y+2,1,1,col); px(X,Y+1,1,1,"#ffd23f"); }
+  return c;
+})();
+$("ov").style.background = `url(${BG.toDataURL()}) center bottom / cover no-repeat, #7dcfff`;
+$("ov").style.imageRendering = "pixelated";
+const clouds = [{x:10,y:10,w:22},{x:80,y:22,w:16},{x:130,y:6,w:26},{x:-40,y:30,w:14}];
+const walkers = new Map();
+let tick = 0;
+function drawField(){
+  const cv = $("field"); if(!cv) return;
+  const x = cv.getContext("2d"); x.imageSmoothingEnabled = false;
+  x.drawImage(BG,0,0);
+  // 雲
+  clouds.forEach(c => {
+    c.x += .08; if(c.x > FW+10) c.x = -c.w-10;
+    const X = Math.round(c.x);
+    x.fillStyle = "#ffffff"; x.fillRect(X, c.y+3, c.w, 4); x.fillRect(X+3, c.y, c.w*.45, 4); x.fillRect(X+c.w*.4, c.y+1, c.w*.4, 3);
+    x.fillStyle = "#d9f1ff"; x.fillRect(X+1, c.y+7, c.w-2, 1);
+  });
+  tick++;
+  // 牧場のなかま（相棒以外）を最大6匹、歩かせる
+  const others = D.box.filter(m=>m.id!==D.partner).slice(-6);
+  const list = [];
+  others.forEach((m,i) => {
+    let w = walkers.get(m.id);
+    if(!w){ w = {x: 10 + Math.random()*160, y: GROUND + 14 + (i%3)*14 + Math.random()*4, dir: Math.random()<.5?-1:1, sp:.12+Math.random()*.12, pause:0}; walkers.set(m.id, w); }
+    if(w.pause>0) w.pause--; else { w.x += w.dir*w.sp; if(Math.random()<.004) w.pause = 30+Math.random()*60; if(w.x<4||w.x>FW-28||Math.random()<.003) w.dir*=-1; }
+    list.push({m, x:w.x, y:w.y, s:24, dir:w.dir, hop: w.pause>0 ? 0 : (Math.floor(tick/4+m.id)%2)});
+  });
+  const P = partner();
+  if(P) list.push({m:P, x:FW/2-24, y:FH-4, s:48, dir:1, hop: Math.floor(tick/6)%2, partner:true});
+  list.sort((a,b)=>a.y-b.y).forEach(o => {
+    const s = spriteNow(o.m, o.s); if(!s) return;
+    const top = Math.round(o.y - o.s - o.hop);
+    x.fillStyle = "rgba(30,80,20,.35)"; x.fillRect(Math.round(o.x+o.s*.2), Math.round(o.y-2), Math.round(o.s*.6), 2);
+    x.save();
+    if(o.dir<0){ x.translate(Math.round(o.x)+o.s, top); x.scale(-1,1); x.drawImage(s,0,0); }
+    else x.drawImage(s, Math.round(o.x), top);
+    x.restore();
+  });
+}
+setInterval(drawField, 1000/12);
+// 背景の草のもよう
+(() => {
+  const c = document.createElement("canvas"); c.width = c.height = 16; const x = c.getContext("2d"), r = seeded(3);
+  x.fillStyle = "#78d257"; x.fillRect(0,0,16,16);
+  for(let i=0;i<26;i++){ x.fillStyle = r()<.5 ? "#6ac24b" : "#8ee36c"; x.fillRect(Math.floor(r()*16), Math.floor(r()*16), 1, 1); }
+  x.fillStyle = "#ffffff"; x.fillRect(11,4,1,1); x.fillStyle = "#ffe45c"; x.fillRect(3,12,1,1);
+  document.body.style.backgroundImage = `url(${c.toDataURL()})`;
+})();
 const famLabel = m => `${FAM[m.fam].nm}タイプ${FAM[m.fam].rare?"（レア）":""}`;
 
 /* ================= 画面 ================= */
 function renderMon(){
   const M = partner(), f = FAM[M.fam];
-  $("monStage").innerHTML = svgOf(M);
   if(M.stage===0){
     $("mFam").textContent = `${f.nm}のにおいがする…${f.rare?"（レア）":""}`;
     $("mName").textContent = M.name;
@@ -690,7 +841,7 @@ function renderMon(){
   }
 }
 let bubbleTimer;
-$("monStage").onclick = () => {
+$("field").onclick = () => {
   const list = partner().stage===0 ? TALK_EGG : TALK;
   const b = $("bubble"); b.textContent = list[rnd(list.length)]; b.style.opacity = 1;
   clearTimeout(bubbleTimer); bubbleTimer = setTimeout(()=> b.style.opacity = 0, 2200);
@@ -846,7 +997,7 @@ function renderBox(){
   $("dexCount").textContent = `図鑑 ${D.seen.length} / ${DEX_TOTAL}　・　牧場 ${D.box.length}匹`;
   const order = [...D.box].sort((a,b)=> (b.id===D.partner) - (a.id===D.partner) || (a.stage===4) - (b.stage===4) || b.id - a.id);
   $("box").innerHTML = order.map(m=>`<div class="p ${m.id===D.partner?"partner":""} ${m.id===fusePick?"pick":""}" data-id="${m.id}">
-      ${m.id===D.partner?'<span class="tag">相棒</span>':""}${svgOf(m)}<b>${m.name}</b>${m.stage===0?"たまご":m.stage===4?"覚醒":"Lv "+m.lv}</div>`).join("");
+      ${m.id===D.partner?'<span class="tag">相棒</span>':""}<div class="im">${pic(m,32)}</div><b>${m.name}</b>${m.stage===0?"たまご":m.stage===4?"覚醒":"Lv "+m.lv}</div>`).join("");
   $("box").querySelectorAll("[data-id]").forEach(el => el.onclick = () => boxTap(+el.dataset.id));
   $("fuseBar").classList.toggle("hidden", fusePick==null);
   if(fusePick!=null){ const a = D.box.find(m=>m.id===fusePick); $("fuseText").textContent = `合成：${a ? a.name : ""} を選択中。もう1匹えらんでね（Lv10以上）`; }
@@ -857,8 +1008,8 @@ function boxTap(id){
   const m = D.box.find(x=>x.id===id);
   if(fusePick!=null && fusePick!==id){
     const a = D.box.find(x=>x.id===fusePick);
-    if(m.stage<2){ showOverlay("合成できません", svgOf(m), `${m.name}はまだ合成できません\n（Lv10以上・成長期から）`, [{t:"とじる", fn:closeOverlay}]); return; }
-    showOverlay("合成しますか？", `<div style="display:flex;width:100%;height:100%;align-items:center"><div style="flex:1">${svgOf(a)}</div><div style="font-size:28px">＋</div><div style="flex:1">${svgOf(m)}</div></div>`,
+    if(m.stage<2){ showOverlay("合成できません", pic(m), `${m.name}はまだ合成できません\n（Lv10以上・成長期から）`, [{t:"とじる", fn:closeOverlay}]); return; }
+    showOverlay("合成しますか？", `<div style="display:flex;width:100%;height:100%;align-items:center"><div style="flex:1">${pic(a)}</div><div style="font-size:28px">＋</div><div style="flex:1">${pic(m)}</div></div>`,
       `${a.name} と ${m.name}\n2匹はいなくなり、レアの卵が1つ生まれます`, [
       {t:"合成する", fn:() => { const e = fuse(a.id, m.id); fusePick = null; const ev = [e].concat(checkQuests()); save(); playEvents(ev, () => { save(); render(); }); }},
       {t:"やめる", ghost:true, fn:closeOverlay},
@@ -870,7 +1021,7 @@ function boxTap(id){
   if(m.stage>=2 && fusePick==null) btns.push({t:"合成にえらぶ", ghost:true, fn:() => { fusePick = m.id; closeOverlay(); renderBox(); $("boxCard").scrollIntoView({behavior:"smooth"}); }});
   btns.push({t:"とじる", ghost:true, fn:closeOverlay});
   const info = m.stage===0 ? `${m.name}\n${FAM[m.fam].nm}のにおいがする…` : `${m.name}　${m.stage===4?"覚醒":"Lv "+m.lv}${m.id===D.partner?"\n（いまの相棒）":m.stage===4?"\n覚醒した仲間。もう成長しません":""}`;
-  showOverlay(m.stage===0 ? "たまご" : `${famLabel(m)}・${STAGE_NM[m.stage]}`, svgOf(m), info, btns);
+  showOverlay(m.stage===0 ? "たまご" : `${famLabel(m)}・${STAGE_NM[m.stage]}`, pic(m), info, btns);
 }
 
 /* ---------- クエスト一覧 ---------- */
@@ -932,25 +1083,25 @@ function playEvents(ev, done){
   const next = () => playEvents(rest, done);
   const go = [{t:"つぎへ", fn:next}];
   if(e.t==="msg") return showOverlay(e.l1, "🎉", e.l2, go);
-  if(e.t==="egg") return showOverlay("どこからか、新しい卵がやってきた！", svgOf(e.to), `${FAM[e.to.fam].nm}のにおいがする…\nこの卵が新しい相棒です`, go);
-  if(e.t==="hatch") return transform("卵がゆれている…！", `<svg viewBox="0 0 200 200" width="100%" height="100%"><g class="wobfast">${drawEgg({...e.to, stage:0, exp:EGG_EXP})}</g></svg>`,
-    "おめでとう！", svgOf(e.to), `${e.to.name}がうまれた！${e.to.shiny?"\n✨めずらしいキラ色！":""}`, go);
-  if(e.t==="evolve") return transform(`${e.from.name}のからだが光りはじめた…！`, svgOf(e.from), "進化！", svgOf(e.to), `${e.to.name}に進化した！`, go);
-  if(e.t==="awaken") return transform(`${e.from.name}から、ものすごいオーラが…！`, svgOf(e.from), "★ 覚 醒 ★", svgOf(e.to), `覚醒！ ${e.to.name}になった！\n牧場で、ずっと社長を支えてくれます`, go);
+  if(e.t==="egg") return showOverlay("どこからか、新しい卵がやってきた！", pic(e.to), `${FAM[e.to.fam].nm}のにおいがする…\nこの卵が新しい相棒です`, go);
+  if(e.t==="hatch") return transform("卵がゆれている…！", pic({...e.to, stage:0, exp:EGG_EXP}, 48, "shake"),
+    "おめでとう！", pic(e.to), `${e.to.name}がうまれた！${e.to.shiny?"\n✨めずらしいキラ色！":""}`, go);
+  if(e.t==="evolve") return transform(`${e.from.name}のからだが光りはじめた…！`, pic(e.from), "進化！", pic(e.to), `${e.to.name}に進化した！`, go);
+  if(e.t==="awaken") return transform(`${e.from.name}から、ものすごいオーラが…！`, pic(e.from), "★ 覚 醒 ★", pic(e.to), `覚醒！ ${e.to.name}になった！\n牧場で、ずっと社長を支えてくれます`, go);
   if(e.t==="fuse") return transform(`${e.a.name}と${e.b.name}が\nひとつになっていく…！`,
-    `<div style="display:flex;width:100%;align-items:center"><div style="flex:1">${svgOf(e.a)}</div><div style="flex:1">${svgOf(e.b)}</div></div>`,
-    "合成成功！", svgOf(e.to), `✨レアの卵が生まれた！\n${FAM[e.to.fam].nm}のにおいがする…`, go);
+    `<div style="display:flex;width:100%;align-items:center"><div style="flex:1">${pic(e.a)}</div><div style="flex:1">${pic(e.b)}</div></div>`,
+    "合成成功！", pic(e.to), `✨レアの卵が生まれた！\n${FAM[e.to.fam].nm}のにおいがする…`, go);
   if(e.t==="quest"){
-    if(e.kind==="scout") return showOverlay(`クエスト達成！\n${e.title}`, svgOf(e.to), `${e.to.name}が あらわれた！\n社長の下で働きたそうに、こちらを見ている…！`,
-      [{t:"採用する！", fn:() => showOverlay("採用！", svgOf(e.to), `${e.to.name}が\n社長の部下になった！（牧場へ）`, go)}]);
-    return showOverlay(`クエスト達成！\n${e.title}`, svgOf(e.to), `${e.kind==="rare"?"✨レアの卵":FAM[e.to.fam].nm+"の卵"}をもらった！\n牧場で待っています`, go);
+    if(e.kind==="scout") return showOverlay(`クエスト達成！\n${e.title}`, pic(e.to), `${e.to.name}が あらわれた！\n社長の下で働きたそうに、こちらを見ている…！`,
+      [{t:"採用する！", fn:() => showOverlay("採用！", pic(e.to), `${e.to.name}が\n社長の部下になった！（牧場へ）`, go)}]);
+    return showOverlay(`クエスト達成！\n${e.title}`, pic(e.to), `${e.kind==="rare"?"✨レアの卵":FAM[e.to.fam].nm+"の卵"}をもらった！\n牧場で待っています`, go);
   }
   if(e.t==="scout"){
     const hire = () => { const m = e.to; m.id = D.nextId++; D.box.push(m); save();
-      showOverlay("採用！", svgOf(m), `${m.name}が\n社長の部下になった！（牧場へ）`, go); };
+      showOverlay("採用！", pic(m), `${m.name}が\n社長の部下になった！（牧場へ）`, go); };
     const btns = [{t:"採用する！", fn:hire}];
-    if(e.optional) btns.push({t:"今回は見送る", ghost:true, fn:() => showOverlay("", svgOf(e.to), `${e.to.name}は\nさびしそうに去っていった…`, go)});
-    return showOverlay(`おや…？\n${e.to.name}が あらわれた！`, svgOf(e.to), "社長の下で働きたそうに、こちらを見ている…！", btns);
+    if(e.optional) btns.push({t:"今回は見送る", ghost:true, fn:() => showOverlay("", pic(e.to), `${e.to.name}は\nさびしそうに去っていった…`, go)});
+    return showOverlay(`おや…？\n${e.to.name}が あらわれた！`, pic(e.to), "社長の下で働きたそうに、こちらを見ている…！", btns);
   }
   next();
 }
