@@ -27,12 +27,13 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
   button{font:inherit;cursor:pointer;border:none}
   .btn{display:block;width:100%;padding:16px;border-radius:12px;font-size:18px;font-weight:700;
-    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a05;margin-top:6px}
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a05;margin-top:8px}
   .btn:disabled{opacity:.35}
   .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);font-size:16px;padding:12px}
+  .btn.small{padding:10px;font-size:15px}
   .day{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.05em}
 
-  /* モンスター */
+  /* 相棒モンスター */
   .monCard{text-align:center;padding:14px 16px 16px;position:relative;
     background:radial-gradient(ellipse at 50% 40%,#22304d 0%,var(--card) 70%)}
   .monCard .fam{font-size:12px;color:var(--sub)}
@@ -40,6 +41,7 @@
   .monCard .mlv{font-size:14px;color:var(--sub)}
   .monCard .mlv b{color:var(--ink);font-size:18px}
   .monStage{width:220px;height:220px;margin:0 auto;cursor:pointer}
+  .partnerTag{position:absolute;left:14px;top:12px;font-size:11px;font-weight:700;color:#241a05;background:var(--gold);border-radius:20px;padding:1px 8px}
   .bubble{position:absolute;left:50%;top:44px;transform:translateX(-50%);background:#fff;color:#222;
     font-size:14px;font-weight:700;padding:8px 14px;border-radius:14px;white-space:nowrap;
     box-shadow:0 4px 12px rgba(0,0,0,.3);transition:opacity .3s;pointer-events:none;z-index:2}
@@ -67,8 +69,9 @@
 
   /* ミッション */
   .mc{background:var(--deep);border-radius:12px;padding:14px;margin-top:12px;border:1px solid var(--line)}
-  .mc .lv{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;margin-bottom:6px}
-  .lv.s{background:#1f3b2c;color:#8fe0b0} .lv.m{background:#3a3214;color:var(--gold2)} .lv.l{background:#3d1f22;color:#f3a99b}
+  .badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;margin:0 4px 6px 0}
+  .b-s{background:#1f3b2c;color:#8fe0b0} .b-m{background:#3a3214;color:var(--gold2)} .b-l{background:#3d1f22;color:#f3a99b}
+  .b-g{background:#1d2a44;color:#9fc3ff}
   .mc .txt{font-size:18px;font-weight:700;line-height:1.5}
   .mc .why{font-size:13px;color:var(--sub);margin-top:6px}
   .yn{display:flex;gap:8px;margin-top:12px}
@@ -81,6 +84,27 @@
   .addRow{display:flex;gap:8px;margin-top:8px}
   .addRow button{flex:1;padding:12px 4px;border-radius:10px;font-size:15px;font-weight:700;background:transparent;border:1px dashed var(--gold);color:var(--gold)}
 
+  /* クエスト */
+  .weekly{border:2px solid var(--gold);background:linear-gradient(180deg,#2a2412,#182338)}
+  .weekly .wq{font-size:19px;font-weight:800;margin:6px 0 4px;line-height:1.5}
+  .q{padding:10px 0;border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:none}
+  .q .qt{display:flex;justify-content:space-between;font-size:15px;font-weight:700}
+  .q .qt span{color:var(--sub);font-weight:400;font-size:13px}
+  .q .rw{font-size:12px;color:var(--gold)}
+
+  /* 牧場 */
+  .box{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .box .p{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:4px 2px 8px;text-align:center;font-size:11px;cursor:pointer;position:relative}
+  .box .p.partner{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+  .box .p.pick{border-color:#ff8fd0;box-shadow:0 0 0 2px #ff8fd0 inset}
+  .box .p b{display:block;font-size:12px;color:var(--gold2);line-height:1.3}
+  .box .p .tag{position:absolute;left:4px;top:4px;font-size:10px;font-weight:700;background:var(--gold);color:#241a05;border-radius:10px;padding:0 6px}
+  .box svg{width:100%;height:auto}
+  .fuseBar{background:#3a1f3a;border:1px solid #ff8fd0;border-radius:10px;padding:8px 10px;font-size:14px;margin-top:10px;display:flex;align-items:center;gap:8px}
+  .fuseBar span{flex:1}
+  .fuseBar button{background:transparent;color:#ffb3e0;border:1px solid #ffb3e0;border-radius:8px;padding:4px 10px;font-size:13px}
+
   /* 報告後 */
   .celebrate{text-align:center;padding:22px 16px}
   .celebrate .big{font-size:40px;font-weight:800;color:var(--gold2)}
@@ -88,13 +112,6 @@
   .levelup{border:2px solid var(--gold);background:linear-gradient(180deg,#2c2614,#182338)}
   .levelup .lu{font-size:15px;color:var(--gold);font-weight:700;letter-spacing:.2em}
   .kokoroe{font-size:17px;font-weight:700;line-height:1.7}
-
-  /* 仲間 */
-  .party{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-  .party .p{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:4px 2px 8px;text-align:center;font-size:11px;cursor:pointer}
-  .party .p b{display:block;font-size:12px;color:var(--gold2);line-height:1.3}
-  .party svg{width:100%;height:auto}
-  .empty{color:var(--sub);font-size:14px;text-align:center;padding:10px 0}
 
   .stats{display:flex;text-align:center}
   .stats div{flex:1}
@@ -109,13 +126,13 @@
   .ladder .r.no{color:#5d6a82}
   .note{font-size:12px;color:var(--sub);text-align:center;margin-top:16px}
 
-  /* 演出 */
-  #ov{position:fixed;inset:0;background:rgba(6,10,18,.94);z-index:50;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;padding:24px;text-align:center}
-  #ov .l1{font-size:18px;font-weight:700;min-height:56px}
-  #ov .l2{font-size:22px;font-weight:800;color:var(--gold2);min-height:70px;margin-top:6px}
-  #ov .stage{width:260px;height:260px}
-  #ov .btn{max-width:300px}
+  /* 演出・モーダル */
+  #ov{position:fixed;inset:0;background:rgba(6,10,18,.95);z-index:50;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:24px;text-align:center;overflow:auto}
+  #ov .l1{font-size:18px;font-weight:700;min-height:28px;white-space:pre-line}
+  #ov .l2{font-size:21px;font-weight:800;color:var(--gold2);min-height:60px;margin-top:6px;white-space:pre-line}
+  #ov .stage{width:250px;height:250px;display:flex;align-items:center;justify-content:center}
+  #ov .btns{width:100%;max-width:320px}
   #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60}
   #flash.go{animation:flash 1s ease-out}
   @keyframes flash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
@@ -126,8 +143,9 @@
 <body>
 <div class="wrap">
 
-  <!-- モンスター -->
+  <!-- 相棒 -->
   <div class="card monCard">
+    <div class="partnerTag">相棒</div>
     <div class="bubble" id="bubble" style="opacity:0"></div>
     <div class="fam" id="mFam"></div>
     <div class="monStage" id="monStage"></div>
@@ -160,6 +178,7 @@
       </div>
     </div>
     <button class="btn" id="submit" disabled>今日の報告をする</button>
+    <div style="height:14px"></div>
   </section>
 
   <!-- 報告後 -->
@@ -189,11 +208,28 @@
     </div>
   </section>
 
-  <!-- 仲間 -->
-  <div class="card">
-    <h2>覚醒した仲間たち</h2>
+  <!-- 今週の重要クエスト -->
+  <div class="card weekly">
+    <div class="day" id="wLabel">今週の重要クエスト</div>
+    <div class="wq" id="wText"></div>
+    <div class="sub" id="wNote">達成すると 100pt ＋ 働きたいモンスターが現れる</div>
+    <button class="btn small" id="wBtn">達成した！</button>
+  </div>
+
+  <!-- 牧場 -->
+  <div class="card" id="boxCard">
+    <h2>牧場</h2>
     <div class="sub" id="dexCount"></div>
-    <div class="party" id="party"></div>
+    <div class="sub" style="font-size:12px">タップで「相棒にする」「合成する」。経験値は相棒だけに入ります。</div>
+    <div class="fuseBar hidden" id="fuseBar"><span id="fuseText"></span><button id="fuseCancel">やめる</button></div>
+    <div class="box" id="box"></div>
+  </div>
+
+  <!-- クエスト -->
+  <div class="card">
+    <h2>クエスト</h2>
+    <div class="sub" style="font-size:12px">達成すると卵やモンスターがもらえる</div>
+    <div id="quests"></div>
   </div>
 
   <!-- 記録 -->
@@ -201,8 +237,8 @@
     <h2>これまでの記録</h2>
     <div class="stats" style="margin-top:10px">
       <div><b id="sDays">0</b><span>報告した日</span></div>
+      <div><b id="sStreak">0</b><span>連続報告</span></div>
       <div><b id="sDone">0</b><span>やりとげた数</span></div>
-      <div><b id="sBig">0</b><span>「大」達成</span></div>
     </div>
     <div class="dots" id="dots"></div>
     <div class="sub" style="text-align:center;margin-top:6px;font-size:12px">最近28日（色が濃いほど多く達成）</div>
@@ -218,172 +254,16 @@
   <div class="l1" id="ovL1"></div>
   <div class="stage" id="ovStage"></div>
   <div class="l2" id="ovL2"></div>
-  <button class="btn hidden" id="ovNext">つぎへ</button>
+  <div class="btns" id="ovBtns"></div>
 </div>
 <div id="flash"></div>
 
+<script src="missions.js"></script>
 <script>
-/* ================= ミッション ================= */
-const POOL = {
-  s:[ // 小：30秒でできる
-    ["社員全員に、名前を呼んで「おはよう」と言う","名前を呼ばれると、人は「自分を見てくれている」と感じます。"],
-    ["相手より先に、自分からあいさつする","先にあいさつする人が、その場の主役になります。"],
-    ["「ありがとう」を3回、口に出して言う","感謝を言える社長は、それだけで慕われます。"],
-    ["話しかけられたら、手を止めて体ごと相手に向く","「ちゃんと聞いてもらえた」は一番うれしいことです。"],
-    ["社員の前で、ため息と愚痴を1回もしない","社長の顔色は全員が見ています。"],
-    ["いつもよりゆっくり、少し低い声で話す","落ち着いた話し方が、そのまま威厳になります。"],
-    ["背筋を伸ばして、胸を張って歩く日にする","オーラの半分は姿勢でできています。"],
-    ["服と靴をいつもより整えて出勤する","「社長らしさ」は見た目からも伝わります。"],
-    ["誰か一人に「最近どうだ？」と声をかける","用がなくても声をかける。それが距離を縮めます。"],
-    ["帰る社員に「お疲れさん、明日もよろしくな」と言う","一日の最後の一言は、案外覚えているものです。"],
-    ["社員と話すとき、スマホを一度も見ない","スマホを見ながらの返事は「どうでもいい」に聞こえます。"],
-    ["小さな仕事に「助かった」と一言かける","誰も褒めない仕事を褒めるのが、社長の役目です。"],
-    ["事務所か現場を、1か所だけ黙ってきれいにする","社長が掃除する姿は、言葉より伝わります。"],
-    ["電話や接客をした社員に「今のよかったぞ」と言う","その場で褒めるのが一番効きます。"],
-    ["社員が話している間、一度も口をはさまない","最後まで聞いてもらえると、人は心を開きます。"],
-    ["笑顔で「おはよう」を言う（鏡で一度練習してから）","笑顔の社長の会社は、空気が明るくなります。"],
-    ["朝いちばんに来て、出社する社員を迎える","迎えてもらうと、人は「歓迎されている」と感じます。"],
-    ["社員の名前を、いつもより3回多く呼ぶ","名前は、その人にとって一番うれしい言葉です。"],
-    ["誰かの話に「なるほど」と、うなずきながら聞く","うなずきは「聞いてるよ」の合図です。"],
-    ["社員の変化（髪型・服・顔色）に一つ気づいて声をかける","気づいてもらえると、人は大事にされていると感じます。"],
-    ["「お疲れさま」を、相手の目を見て言う","目を見るだけで、言葉の重みが変わります。"],
-    ["机の上を片付けてから帰る","社長の机は、会社の顔です。"],
-    ["会話の最後に「ありがとな」とつける","終わりよければ、全部よく聞こえます。"],
-    ["腕組みをしないで話を聞く","腕組みは「拒否」に見えることがあります。"],
-    ["社員を呼ぶとき「おい」ではなく名前で呼ぶ","呼び方ひとつで、関係が変わります。"],
-    ["誰かの仕事をのぞいて「お、いいな」と一言","見てくれている、それだけで励みになります。"],
-    ["一日一回、声を出して笑う","社長の笑い声は、職場の空気を軽くします。"],
-    ["朝礼や約束を、時間ちょうどに始める","時間を守る社長は、信頼される社長です。"],
-    ["自分の湯のみ・コップは自分で洗う","小さなことを自分でやる社長は、格好いい。"],
-    ["社員の報告に「ご苦労さん」と返す","報告してよかった、と思える一言を。"],
-    ["怒りそうになったら、6秒数えてから話す","怒りのピークは6秒で過ぎると言われています。"],
-    ["社員の前で、取引先やお客さんの悪口を言わない","悪口を言う人は、陰で自分も言われていると思われます。"],
-    ["姿勢よく座って、ゆったり構える","どっしりした座り方が、安心感になります。"],
-    ["「助かる」「さすが」「いいね」を1回ずつ言う","3つの言葉で、職場の空気が変わります。"],
-    ["社員の目線の高さまでかがんで話す","目線を合わせると、距離がぐっと縮まります。"],
-    ["外出から戻ったら「ただいま、何かあったか？」と聞く","気にかけてもらえると、社員は安心します。"],
-    ["帰りに戸締まりと電気を自分で確認する","最後まで責任を持つ姿を見せましょう。"],
-    ["誰かのグチを、否定せずに「そうか」と聞く","解決より先に、まず受け止める。"],
-    ["社員のいいところを一つ、心の中で見つけておく","見つけたら、明日言ってみましょう。"],
-    ["語尾まではっきり言い切って話す","語尾まで言い切ると、言葉に力が出ます。"],
-    ["手を止めて、お茶を一杯、社員と飲む","ちょっとした一服が、会話のきっかけになります。"],
-    ["「すまん」を言うべき場面で、すぐ言う","小さな謝罪を惜しまない人は、大きく信頼されます。"],
-    ["若手に、自分から先に声をかける","若手は社長に話しかけにくいものです。"],
-    ["明日やることを3つ、メモに書いてから帰る","段取りのいい社長は、それだけで頼もしい。"],
-    ["休み明けの社員に「体はもう大丈夫か？」と聞く","気づかいは、ちゃんと覚えられています。"],
-    ["冗談を一つ言って、場を和ませる","笑いのある職場には、人が集まります。"],
-    ["社員の前で「疲れた」と言わない","社長の「疲れた」は、全員を疲れさせます。"],
-    ["出かける前に、鏡で身だしなみを一回チェックする","清潔感は、オーラの土台です。"],
-    ["お願いするとき「悪いけど頼む」と添える","一言添えるだけで、気持ちよく動いてくれます。"],
-    ["社員とすれ違ったら、ひと声かける","すれ違いの一言が、毎日の距離を縮めます。"],
-  ],
-  m:[ // 中：ちょっと意識すればできる
-    ["社員一人を、名前＋具体的な行動で褒める（例：「○○さん、さっきの段取りよかった」）","「えらいね」より「何がよかったか」を言うと、心に残ります。"],
-    ["社員一人に「何か困ってることないか？」と聞いて、最後まで聞く","答えを出さなくていい。聞くだけで十分です。"],
-    ["自分の若い頃の失敗談を、笑い話として一つ話す","弱みを見せられる社長に、人はついていきます。"],
-    ["缶コーヒーを1本差し入れて、仕事以外の話を5分する","雑談ができる関係が、いざという時の信頼になります。"],
-    ["社員の意見を一つ聞いて「それいいな」と言う","意見が通った経験が、社員のやる気になります。"],
-    ["社員がミスした時、怒らずに「次どうする？」と聞く","責めるより、一緒に次を考える人が慕われます。"],
-    ["社員の家族か趣味の話を一つ聞いて、覚えておく","次に「あの話どうなった？」と聞けたら最高です。"],
-    ["誰かと一緒に昼飯を食べる","同じ釜の飯を食う。昔からの距離の縮め方です。"],
-    ["社員に仕事を一つ任せて、口を出さずに見守る","任されると、人は「信頼されている」と感じます。"],
-    ["誰かの仕事を一つ、黙って手伝う","偉そうにしない社長は、それだけで格が上がります。"],
-    ["「なんで？」ではなく「どうした？」で話しかける","同じ質問でも、言い方ひとつで相手の構えが変わります。"],
-    ["お客さんからの感謝の声を、社員に伝える","「お前の仕事が喜ばれてる」は最高のごほうびです。"],
-    ["迷っていることを一つ、その日のうちに決めて伝える","決めてくれる社長がいると、社員は安心して動けます。"],
-    ["帰り際、一人に「今日のあれ、よかったぞ」と伝える","一日の終わりに褒められると、明日も頑張れます。"],
-    ["今日一日、一度も声を荒げない","怒鳴らない社長のほうが、ずっと頼もしい。"],
-    ["指示を一言でまとめて伝える","長い話より、短い一言のほうが威厳があります。"],
-    ["社員一人に「最近、仕事で楽しいことあるか？」と聞く","仕事の楽しさを話せる場をつくりましょう。"],
-    ["社員の得意なことを一つ見つけて、本人に伝える","「強みを知ってくれている」は大きな自信になります。"],
-    ["朝礼で、社員の誰かの頑張りを紹介する","人前で褒められると、喜びは何倍にもなります。"],
-    ["打ち合わせで、自分は最後に話す","先に社長が話すと、社員は意見を言えなくなります。"],
-    ["社員に「お前はどう思う？」と意見を求める","意見を聞かれると、人は当事者になります。"],
-    ["仕事を頼むとき「なぜ頼むのか」も伝える","理由がわかると、人は自分で考えて動きます。"],
-    ["一人の仕事を最初から最後まで見て、感想を伝える","ちゃんと見てくれている、が一番の励みです。"],
-    ["お客さんの前で、社員を「うちの○○です」と誇らしげに紹介する","社長に誇られた社員は、もっと頑張ります。"],
-    ["自分の苦手なことを社員に一つ打ち明けて、頼る","頼られると、人は力を発揮します。"],
-    ["社員がやってくれた雑用に、具体的にお礼を言う","見えない仕事こそ、ちゃんと見ている。"],
-    ["古くからいる社員に「長い間ありがとうな」と伝える","長年の感謝は、言葉にしないと伝わりません。"],
-    ["今日の自分の目標を、社員の前で一言宣言する","宣言して守る社長に、信頼が集まります。"],
-    ["注意するとき、先に一つ褒めてから伝える","先に認められると、注意も素直に聞けます。"],
-    ["話を聞いたあと「つまり○○ってことだな」と確認する","わかってもらえた、が安心につながります。"],
-    ["相談されたら、すぐ答えず「お前はどうしたい？」と聞く","自分で答えを出した人は、成長します。"],
-    ["仕事の手順を一つ、社員と一緒に見直す","「一緒に考える社長」は頼りにされます。"],
-    ["社員の誕生日を、こっそり調べておく","覚えていてくれた、は一生の思い出になります。"],
-    ["事務所を15分、本気で掃除する","きれいな職場は、社長の気配りの表れです。"],
-    ["決めたことを、社員全員に同じように伝える","「聞いてない」をなくすのも社長の仕事です。"],
-    ["忙しそうな社員に「手伝うことあるか？」と聞く","社長が手を貸す会社は、チームが強い。"],
-    ["新しいやり方を一つ、社員から教えてもらう","教わることを恥じない社長は、尊敬されます。"],
-    ["叱ったあと、帰りまでに一度ふつうに声をかける","後に引きずらない社長は、安心されます。"],
-    ["「お前に任せてよかった」と一人に伝える","任された仕事を認められると、人は伸びます。"],
-    ["社員と一緒に、お客さんのところへ行く","現場を一緒に回ると、関係が深まります。"],
-    ["社員の前で、イライラを一度も表に出さない","落ち着いた社長がいると、職場が落ち着きます。"],
-    ["昔の苦労話を、説教ではなく思い出話として話す","説教は嫌われ、思い出話は好かれます。"],
-    ["社員一人の「最近の頑張り」を、メモに書いておく","書いておけば、いつでも褒められます。"],
-    ["お客さんからの電話を、気持ちよく自分で受ける","社長の電話対応が、会社の手本になります。"],
-    ["仕事の合間に、全員に飲み物を配る","小さな差し入れが、大きな一体感を生みます。"],
-    ["社員がうまくいったとき、一緒になって喜ぶ","喜びを分かち合える社長は、慕われます。"],
-    ["一人に「いつも見てるぞ、頑張ってるな」と伝える","見守られていると感じると、人は安心して挑戦できます。"],
-    ["帰る前に、明日の段取りを社員と一緒に確認する","先を見てくれる社長は、頼もしい。"],
-    ["失敗した社員に「俺も昔やったよ」と声をかける","失敗を責めない社長の下で、人は伸びます。"],
-    ["自分の言ったことを、一つきっちりやり切る","有言実行の社長に、人はついていきます。"],
-  ],
-  l:[ // 大：ちょっと勇気がいる
-    ["社員全員を、一人ずつ具体的に褒める","全員を見ている社長だと伝わります。"],
-    ["自分のミスを、社員の前で「すまん、俺が悪かった」と認める","謝れる社長は、弱いどころか一番強い。"],
-    ["「うちの会社をこれからこうしたい」を、社員に3分で語る","夢を語れる社長に、人はついていきます。"],
-    ["社員一人と、仕事抜きで15分ゆっくり話す","15分の雑談が、1年分の距離を縮めることもあります。"],
-    ["一番話しにくい社員に、自分から話しかける","社長から歩み寄るのがカリスマの近道です。"],
-    ["社員の提案を一つ、実際にやってみる","「言ったら本当に変わった」は社員の一生の記憶になります。"],
-    ["「お前がいてくれて助かってる」と面と向かって言う","照れくさい一言ほど、深く届きます。"],
-    ["叱るべきことを、感情的にならず短くその場で伝える","叱れる社長は、社員を本気で見ている社長です。"],
-    ["社員が嫌がる仕事を、自分が率先してやる","背中で語るとは、こういうことです。"],
-    ["この商売を始めた理由・こだわりを社員に話す","社長の「なぜ」を知ると、社員の仕事に意味が生まれます。"],
-    ["「責任は俺が取る。思い切ってやれ」と言って任せる","この一言が言える人をカリスマと呼びます。"],
-    ["社員に「俺に直してほしいところあるか？」と聞き、言い訳せずに聞く","聞く耳を持つ社長に、本音が集まります。"],
-    ["取引先の前で、社員の手柄を「こいつがやってくれた」と紹介する","人前で立ててもらった恩は、ずっと忘れません。"],
-    ["一日中、不機嫌な顔を一度もせずに過ごす","社長の機嫌は会社の天気です。一日晴れにしてみる。"],
-    ["社員全員に、手書きで一言ずつ感謝のメモを渡す","手書きの言葉は、ずっと残ります。"],
-    ["社員一人ひとりと、5分ずつ個別に話す","一対一の時間が、信頼の土台です。"],
-    ["会社の「いいところ」を社員と一緒に3つ挙げる","自分たちの会社を好きになるきっかけになります。"],
-    ["自分の夢を一つ、社員の前で本気で語る","本気の夢には、人を巻き込む力があります。"],
-    ["「なんでも言ってくれ」という場をつくって、意見を聞く","言える場所があるだけで、会社は変わります。"],
-    ["社員を食事に誘って、仕事の話をせずに楽しむ","仕事以外の顔を見せると、距離が縮まります。"],
-    ["今まで言えなかった「ありがとう」を、一人に伝える","遅すぎる感謝はありません。"],
-    ["自分が決めて失敗したことを、正直に社員に話す","失敗を隠さない社長は、信頼されます。"],
-    ["社員の家族に、一言お礼を伝える","家族を大事にしてくれる会社に、人は残ります。"],
-    ["社員の将来の目標を聞いて、応援すると伝える","将来を気にかけてくれる社長は、一生忘れられません。"],
-    ["社員の仕事を体験して、大変さを知る","現場を知る社長の言葉は、重みが違います。"],
-    ["会社の目標を一つ決めて、全員に発表する","みんなで目指す旗を立てるのが社長の仕事です。"],
-    ["社員の頑張りを、取引先にも自慢する","外で褒められたと聞くと、何倍もうれしい。"],
-    ["社員が嫌がっていそうな自分のクセを、一つやめる","変われる社長は、それだけでカリスマです。"],
-    ["社員のミスを、お客さんの前で自分がかばう","かばってもらった恩は、ずっと残ります。"],
-    ["職場の不便を一つ直す（道具を買う・配置を変えるなど）","言葉より、行動で大事にしていると伝わります。"],
-    ["朝礼で、会社の歴史や創業の話を5分する","会社の物語を知ると、社員は誇りを持ちます。"],
-    ["一日中、一度も「早くしろ」「まだか」と言わない","急かさない社長の下で、人は落ち着いて働けます。"],
-    ["社員と一緒に、会社の5年後の話をする","未来を一緒に描くと、仲間になります。"],
-    ["気の重い相手（取引先など）に、自分から連絡する","逃げない背中を、社員は見ています。"],
-    ["社員の仕事に本気で感心して「すごいな」と伝える","社長に本気で感心されるのは、何よりのごほうびです。"],
-    ["社員の負担を減らす工夫を一つ考えて、実行する","社員の負担を減らす社長は、信頼されます。"],
-    ["社員一人を、みんなの前で表彰する（手作りでOK）","形に残る褒め方は、一生の思い出になります。"],
-    ["口を出さずに社員のやり方に任せ、結果を待つ","任せきる勇気が、人を育てます。"],
-    ["「この会社で働いてくれてありがとう」と伝える","これ以上の言葉はありません。"],
-    ["最近元気のない社員に、じっくり話を聞く","しんどい時に寄り添ってくれた人を、人は忘れません。"],
-    ["会社のお金や待遇の考え方を、正直に社員に話す","お金の話から逃げない社長は、信頼されます。"],
-    ["時代遅れの社内ルールを一つ見直す","変える勇気が、会社を若くします。"],
-    ["社員と一緒に、会社のまわりを掃除する","会社の外でも胸を張れる行動を。"],
-    ["苦手な社員のいいところを3つ見つけて、本人に伝える","苦手な人と向き合える社長は、本物です。"],
-    ["一日中、愚痴・不満を一度も口にしない","前向きな社長のまわりには、前向きな人が集まります。"],
-    ["社員の意見で考えを変えたことを、全員に伝える","意見が届く会社だと、全員が知ります。"],
-    ["若手に、自分の仕事のコツを一つ教える","教えることは、社長の財産を渡すことです。"],
-    ["社長でいられることへの感謝を、社員に言葉で伝える","感謝できる社長に、人は一生ついていきます。"],
-    ["社員一人ずつを思い浮かべて、明日かける言葉を考えておく","準備した一言は、ちゃんと届きます。"],
-    ["社員に「何でも一つお願いを聞く」と言って、叶える","約束を守る社長の姿は、最高の手本です。"],
-  ],
-};
+/* ================= 基本データ ================= */
 const PTS = {s:10, m:20, l:40};
 const LV_NAME = {s:"小", m:"中", l:"大"};
+const GENRE = {undefined:"社員", k:"お客さん", f:"家族", j:"自分磨き"};
 
 const TITLES = [
   [0,   "見習い社長",       "ここからが始まり。毎晩の報告が力になります。"],
@@ -418,9 +298,12 @@ const KOKOROE = [
   "社員は、社長の言葉より、社長の背中を覚えている。",
   "聞き上手は、話し上手より慕われる。",
   "大きな声より、ブレない態度が人を安心させる。",
+  "家族を大事にできる人は、社員も大事にできる。",
+  "お客さんは、商品より先に社長の人柄を買っている。",
+  "体が資本。元気な社長が、元気な会社をつくる。",
 ];
 
-/* ================= モンスター ================= */
+/* ================= モンスター図鑑 ================= */
 const FAM = [
   {nm:"ほのお", c:"#ff8a5c", l:"#ffdcc0", d:"#a83f25", acc:"fire",
    names:[["ヒノコン","ポッカ"],["ボウボウ","ヒバチン","カエンボ"],["フレアード","エンジャク","グレンオー"],["炎帝ホムラ","紅蓮王カグラ","不死鳥ヒエン"]]},
@@ -438,11 +321,25 @@ const FAM = [
    names:[["ヤミコ","クロポン"],["カゲマル","ヨルノコ","ムーニャ"],["シャドール","ヤミガラス","ツキカゲ"],["冥王ヨミ","夜帝ノクターン","月影大将カグヤ"]]},
   {nm:"かぜ", c:"#7fe3d6", l:"#e2fbf7", d:"#26857a", acc:"wind",
    names:[["フワリ","ソヨン"],["ヒュルル","カザマル","クルクル"],["テンペスト","ハヤテ","カゼキリ"],["風神ハヤテオー","天空王ソラ","嵐帝アラシ"]]},
+  // ↓ レア（合成・クエストでだけ手に入る）
+  {nm:"おうごん", rare:true, c:"#ffcf3a", l:"#fff2b0", d:"#9a6a00", acc:"coin",
+   names:[["キンピカ","コバンチ"],["ゴルドン","コガネマル","キンカーン"],["ゴールドラ","オウゴンジャー","ダイキンオー"],["黄金皇帝マネーラ","大富豪ゴルディオ","招福王キンジ"]]},
+  {nm:"にじ", rare:true, grad:["#ff8a8a","#ffd36b","#8fe38f","#7cc4ff","#c49bff"], c:"#ffd36b", l:"#ffffff", d:"#7a4fb5", acc:"star",
+   names:[["ニジッコ","ナナイロン"],["レインボン","ニジマル","プリズミー"],["アルコバレ","ナナイロマル","スペクトラ"],["虹神イリス","七彩王ニジカ","天虹帝アーチ"]]},
+  {nm:"うちゅう", rare:true, c:"#4b4fb0", l:"#a9b4ff", d:"#1b1d4d", acc:"moon", stars:true,
+   names:[["ホシクズ","ミニコメット"],["スペーシー","ギャラク","メテオン"],["コスモード","ネビュラス","オリオンガ"],["宇宙王ギャラクシア","星雲帝コスモス","銀河神アンドロ"]]},
+  {nm:"さくら", rare:true, c:"#ffb3c7", l:"#fff0f4", d:"#c0577a", acc:"flower",
+   names:[["サクラコ","ハナビラン"],["ヨザクラ","サクラマル","ハルノコ"],["ソメイヨシノン","オウカ","ハナフブキ"],["桜花大将ミヤビ","春神サクヤビメ","百花王ヨシノ"]]},
+  {nm:"こおり", rare:true, c:"#bfefff", l:"#ffffff", d:"#3d8db0", acc:"gem",
+   names:[["コオリン","ユキポン"],["ツララン","ユキマル","ヒョウガ"],["ブリザーク","フロスティア","ヒョウザン"],["氷帝フブキ","雪の女王シラユキ","極光王オーロラ"]]},
+  {nm:"りゅう", rare:true, c:"#4fbf9f", l:"#e8f7d0", d:"#1f6b55", acc:"fire",
+   names:[["リュウタ","ドラコ"],["ドラグル","タツマル","ウロコン"],["ドラゴニア","ドラグーン","ウロコダイオー"],["天竜王ソウリュウ","覇竜ガイオウ","神竜テンガ"]]},
 ];
+const BASE_N = 8, RARE_N = FAM.length - BASE_N;
 const DEX_TOTAL = FAM.reduce((a,f)=>a+f.names.flat().length,0);
 const STAGE_NM = ["たまご","ベビー","成長期","成熟期","覚醒"];
 const EGG_EXP = 80;
-const needExp = lv => 20 + lv*2;       // Lv1→2で22 … Lv29→30で78
+const needExp = lv => 20 + lv*2;
 const EVO_LV = {10:2, 20:3, 30:4};
 
 const TALK = [
@@ -450,52 +347,81 @@ const TALK = [
   "経験値ちょうだい！","社長の背中、かっこいいよ","今日は誰に「ありがとう」言った？","えっへん！",
   "もっと強くなりたい！","社長ががんばると、ボクも育つんだ","笑顔の社長が好き！",
   "つかれたら、ちょっと休んでね","明日もいっしょにいようね","社長、姿勢いいね！","覚醒まで、がんばるぞー！",
+  "家族にも「ありがとう」言った？","社長の下で働けて、しあわせ！","重要クエスト、見た？",
 ];
 const TALK_EGG = ["…ゴトッ","（なかで何かが動いている）","…ぬくぬく","（ちょっとあったかい）","…コツ、コツ"];
 
-/* ================= データ ================= */
+/* ================= クエスト ================= */
+const QUESTS = [
+  {k:"streak", nm:"連続で報告する",       unit:"日", tiers:[3,7,14,30,60,100]},
+  {k:"big",    nm:"「大」ミッションを達成", unit:"回", tiers:[3,10,25,50,100]},
+  {k:"all",    nm:"全部達成した日",        unit:"日", tiers:[1,5,15,30,60]},
+  {k:"total",  nm:"ミッションを達成",       unit:"個", tiers:[30,100,250,500,1000]},
+  {k:"extra",  nm:"追加ミッションを達成",   unit:"個", tiers:[5,20,50,100]},
+  {k:"weekly", nm:"重要クエストを達成",     unit:"回", tiers:[1,4,10,25]},
+  {k:"awaken", nm:"モンスターを覚醒させる", unit:"匹", tiers:[1,3,5,10]},
+  {k:"fusion", nm:"合成する",               unit:"回", tiers:[1,3,5,10]},
+];
+// ごほうび：1・3回目は卵、2回目はモンスター、4回目以降はレアの卵
+const rewardKind = i => i>=3 ? "rare" : (i%2===0 ? "egg" : "scout");
+const REWARD_NM = {egg:"卵", scout:"モンスター", rare:"レアの卵"};
+
+/* ================= 保存 ================= */
 const KEY = "charisma_road_v2", OLDKEY = "charisma_road_v1";
 const $ = id => document.getElementById(id);
 const rnd = n => Math.floor(Math.random()*n);
 const clone = o => JSON.parse(JSON.stringify(o));
+let D;
 
-function newEgg(){
-  const have = (D && D.party || []).map(p=>p.fam);
-  let cand = FAM.map((_,i)=>i).filter(i=>!have.includes(i));
-  if(!cand.length) cand = FAM.map((_,i)=>i);
-  return {fam:cand[rnd(cand.length)], stage:0, lv:0, exp:0, name:"ふしぎな卵", parts:null, shiny:false, born:dayKey(0)};
-}
-let D = null;
 function load(){
-  try{ const d = JSON.parse(localStorage.getItem(KEY)); if(d && d.days) return d; }catch(e){}
-  const d = {pts:0, days:{}, used:{s:[],m:[],l:[]}, koko:[], party:[], seen:[], mon:null};
-  try{ // 旧バージョンからの引っ越し
-    const o = JSON.parse(localStorage.getItem(OLDKEY));
-    if(o && o.days){
-      d.pts = o.pts||0; d.used = o.used||d.used; d.koko = o.koko||[];
-      for(const k in o.days){ const x = o.days[k];
-        d.days[k] = {list:["s","m","l"].map(lv=>({lv, i:x.m[lv], r:x.r[lv]})), done:x.done, gain:x.gain||0, koko:x.koko}; }
-    }
-  }catch(e){}
+  let d = null;
+  try{ d = JSON.parse(localStorage.getItem(KEY)); }catch(e){}
+  if(!d || !d.days){
+    d = {pts:0, days:{}, used:{s:[],m:[],l:[]}, koko:[], seen:[]};
+    try{ // さらに前のバージョンから
+      const o = JSON.parse(localStorage.getItem(OLDKEY));
+      if(o && o.days){
+        d.pts = o.pts||0; d.used = o.used||d.used; d.koko = o.koko||[];
+        for(const k in o.days){ const x = o.days[k];
+          d.days[k] = {list:["s","m","l"].map(lv=>({lv, i:x.m[lv], r:x.r[lv]})), done:x.done, gain:x.gain||0, koko:x.koko}; }
+      }
+    }catch(e){}
+  }
+  // 牧場方式への引っ越し（相棒1匹＋覚醒した仲間 → 牧場）
+  if(!d.box){
+    d.box = []; d.nextId = 1;
+    (d.party||[]).forEach(p => { p.id = d.nextId++; d.box.push(p); });
+    if(d.mon){ d.mon.id = d.nextId++; d.box.push(d.mon); d.partner = d.mon.id; }
+    d.awakenCount = (d.party||[]).length;
+    delete d.party; delete d.mon;
+  }
+  d.seen = d.seen || []; d.qDone = d.qDone || {}; d.fusions = d.fusions || 0;
+  d.weekly = d.weekly || {}; d.wUsed = d.wUsed || []; d.weeklyCount = d.weeklyCount || 0;
+  d.awakenCount = d.awakenCount || 0; d.nextId = d.nextId || 1;
   return d;
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(D)); }catch(e){} }
-D = load();
-if(!D.mon) D.mon = newEgg();
 
 function dayKey(offset=0){ // 深夜0〜4時は前の日扱い
   const d = new Date(); d.setHours(d.getHours()-4); d.setDate(d.getDate()+offset);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function weekKey(){ // その週の月曜日
+  const d = new Date(); d.setHours(d.getHours()-4);
+  d.setDate(d.getDate() - ((d.getDay()+6)%7));
   return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 }
 function labelOf(key){
   const [y,m,d] = key.split("-").map(Number);
   return `${m}月${d}日（${"日月火水木金土"[new Date(y,m-1,d).getDay()]}）`;
 }
+
+/* ---------- ミッション ---------- */
 function pick(lv, avoid=[]){
   const n = POOL[lv].length;
   let used = D.used[lv] || [];
   let cand = [...Array(n).keys()].filter(i => !used.includes(i) && !avoid.includes(i));
-  if(!cand.length){ used = used.slice(-5); cand = [...Array(n).keys()].filter(i=>!used.includes(i) && !avoid.includes(i)); }
+  if(!cand.length){ used = used.slice(-10); cand = [...Array(n).keys()].filter(i=>!used.includes(i) && !avoid.includes(i)); }
   const i = cand[rnd(cand.length)];
   D.used[lv] = [...used, i];
   return i;
@@ -506,25 +432,42 @@ function ensureDay(key){
 }
 const titleIdx = p => { let k=0; TITLES.forEach((t,i)=>{ if(p>=t[0]) k=i; }); return k; };
 
-/* ---------- 経験値と進化 ---------- */
+/* ---------- モンスター ---------- */
 function newParts(st){
   return {shape:rnd(3), ears:st>=2?rnd(4):0, horns:st>=2?rnd(3):0, eyes:rnd(st>=3?4:3),
           mouth:rnd(4), pat:rnd(4), tail:st>=2?rnd(3):0, wings:st>=3?rnd(3):0};
 }
 function nameFor(m){ const list = FAM[m.fam].names[m.stage-1]; return list[rnd(list.length)]; }
 function markSeen(n){ if(!D.seen.includes(n)) D.seen.push(n); }
+function baseFam(){
+  const have = D.box.map(p=>p.fam);
+  let cand = [...Array(BASE_N).keys()].filter(i=>!have.includes(i));
+  if(!cand.length) cand = [...Array(BASE_N).keys()];
+  return cand[rnd(cand.length)];
+}
+function makeMon(fam, stage, lv=0){
+  const m = {id:D.nextId++, fam, stage, lv:stage?lv:0, exp:0, shiny:false, born:dayKey(0)};
+  if(stage===0){ m.name = FAM[fam].rare ? "レアの卵" : "ふしぎな卵"; m.parts = null; }
+  else { m.shiny = Math.random() < .06; const nm = nameFor(m); markSeen(nm); m.name = (m.shiny?"キラ":"")+nm; m.parts = newParts(stage); }
+  return m;
+}
+const partner = () => D.box.find(m=>m.id===D.partner);
+
 function gainExp(n){
   const ev = [];
-  D.mon.exp += n;
+  let M = partner();
+  if(!M){ M = makeMon(baseFam(),0); D.box.push(M); D.partner = M.id; }
+  M.exp += n;
   while(true){
-    const M = D.mon;
+    M = partner();
     if(M.stage===0){
       if(M.exp < EGG_EXP) break;
-      M.exp -= EGG_EXP; M.stage = 1; M.lv = 1; M.shiny = Math.random() < 0.06;
+      M.exp -= EGG_EXP; M.stage = 1; M.lv = 1; M.shiny = Math.random() < .06;
       const nm = nameFor(M); markSeen(nm); M.name = (M.shiny?"キラ":"") + nm; M.parts = newParts(1);
       ev.push({t:"hatch", to:clone(M)});
       continue;
     }
+    if(M.stage===4) break;
     const nd = needExp(M.lv);
     if(M.exp < nd) break;
     const from = clone(M);
@@ -533,18 +476,72 @@ function gainExp(n){
       M.stage = EVO_LV[M.lv];
       const nm = nameFor(M); markSeen(nm); M.name = (M.shiny?"キラ":"") + nm; M.parts = newParts(M.stage);
       if(M.stage===4){
-        M.awoke = dayKey(0);
-        D.party.push(clone(M));
+        M.awoke = dayKey(0); D.awakenCount++;
+        const left = M.exp; M.exp = 0;
         ev.push({t:"awaken", from, to:clone(M)});
-        const left = M.exp; D.mon = newEgg(); D.mon.exp = left;
-        ev.push({t:"egg", to:clone(D.mon)});
+        const egg = makeMon(baseFam(),0); egg.exp = left; D.box.push(egg); D.partner = egg.id;
+        ev.push({t:"egg", to:clone(egg)});
       } else ev.push({t:"evolve", from, to:clone(M)});
     }
   }
   return ev;
 }
 
-/* ---------- モンスターの絵（SVG） ---------- */
+/* ---------- クエスト判定 ---------- */
+function streakNow(){
+  let i = D.days[dayKey(0)] && D.days[dayKey(0)].done ? 0 : -1, s = 0;
+  while(D.days[dayKey(i)] && D.days[dayKey(i)].done){ s++; i--; }
+  return s;
+}
+function statOf(k){
+  const days = Object.values(D.days).filter(d=>d.done);
+  if(k==="streak") return streakNow();
+  if(k==="big") return days.reduce((a,d)=>a+d.list.filter(it=>it.r&&it.lv==="l").length,0);
+  if(k==="all") return days.filter(d=>d.list.length && d.list.every(it=>it.r)).length;
+  if(k==="total") return days.reduce((a,d)=>a+d.list.filter(it=>it.r).length,0);
+  if(k==="extra") return days.reduce((a,d)=>a+d.list.filter(it=>it.r&&it.extra).length,0);
+  if(k==="weekly") return D.weeklyCount;
+  if(k==="awaken") return D.awakenCount;
+  if(k==="fusion") return D.fusions;
+  return 0;
+}
+function giveReward(kind){
+  let m;
+  if(kind==="egg") m = makeMon(baseFam(),0);
+  else if(kind==="rare") m = makeMon(BASE_N+rnd(RARE_N),0);
+  else m = makeMon(rnd(BASE_N),2,10);
+  D.box.push(m);
+  return m;
+}
+function checkQuests(){
+  const ev = [];
+  QUESTS.forEach(q => {
+    let idx = D.qDone[q.k] || 0;
+    const v = statOf(q.k);
+    while(idx < q.tiers.length && v >= q.tiers[idx]){
+      const kind = rewardKind(idx), m = giveReward(kind);
+      ev.push({t:"quest", title:`${q.nm}　${q.tiers[idx]}${q.unit}`, kind, to:clone(m)});
+      idx++;
+    }
+    D.qDone[q.k] = idx;
+  });
+  return ev;
+}
+
+/* ---------- 合成 ---------- */
+let fusePick = null;
+function fuse(aId, bId){
+  const a = D.box.find(m=>m.id===aId), b = D.box.find(m=>m.id===bId);
+  const fam = BASE_N + ((a.fam + b.fam) % RARE_N);
+  D.box = D.box.filter(m=>m.id!==aId && m.id!==bId);
+  const egg = makeMon(fam,0);
+  D.box.push(egg);
+  if(D.partner===aId || D.partner===bId) D.partner = egg.id;
+  D.fusions++;
+  return {t:"fuse", a:clone(a), b:clone(b), to:clone(egg)};
+}
+
+/* ================= モンスターの絵（オリジナルSVG） ================= */
 let UID = 0;
 const ACC = {
   fire:`<path d="M0 9 C-11 5 -9 -6 -2 -15 C-2 -6 4 -7 2 -17 C11 -8 13 4 0 9Z" fill="#ffb347" stroke="#d9531e" stroke-width="2.5"/>`,
@@ -555,22 +552,27 @@ const ACC = {
   star:`<path d="M0 -15 L4 -5 L14 -5 L6 1 L9 11 L0 5 L-9 11 L-6 1 L-14 -5 L-4 -5Z" fill="#fff3a6" stroke="#c49a1a" stroke-width="2.5" stroke-linejoin="round"/>`,
   moon:`<path d="M5 -13 A13 13 0 1 0 5 13 A10 10 0 1 1 5 -13Z" fill="#ffe9a8" stroke="#a7862b" stroke-width="2.5"/>`,
   wind:`<path d="M-12 2 C-12 -10 10 -12 10 -2 C10 6 -2 6 -2 0 C-2 -4 4 -4 4 -1" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M-14 9 L8 9" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>`,
+  coin:`<circle r="12" fill="#ffd84a" stroke="#9a6a00" stroke-width="2.5"/><circle r="8" fill="none" stroke="#c9961a" stroke-width="1.5"/><text y="4.5" font-size="12" font-weight="bold" text-anchor="middle" fill="#9a6a00">¥</text>`,
+  flower:[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-7" rx="5" ry="8" fill="#ffd1df" stroke="#c0577a" stroke-width="2" transform="rotate(${a})"/>`).join("")+`<circle r="4" fill="#ffe27a"/>`,
 };
 const MIR = inner => `<g transform="translate(200 0) scale(-1 1)">${inner}</g>`;
+const sparkle = (x,y,s,d) => `<path class="twk" style="animation-delay:${d}s" d="M${x} ${y-s} L${x+s*.25} ${y-s*.25} L${x+s} ${y} L${x+s*.25} ${y+s*.25} L${x} ${y+s} L${x-s*.25} ${y+s*.25} L${x-s} ${y} L${x-s*.25} ${y-s*.25}Z" fill="#fff8c9"/>`;
 
 function drawEgg(m){
-  const f = FAM[m.fam], prog = m.exp/EGG_EXP;
+  const f = FAM[m.fam], prog = m.exp/EGG_EXP, uid = "e"+(++UID);
+  const fill = f.grad ? `url(#${uid}r)` : f.l;
   let cr = "";
   if(prog > .4) cr += `<path d="M66 112 L80 120 L73 128 L88 135" stroke="${f.d}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
   if(prog > .75) cr += `<path d="M134 96 L122 106 L131 113 L119 122" stroke="${f.d}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-  return `<ellipse cx="100" cy="188" rx="44" ry="7" fill="#000" opacity=".3"/>
+  const defs = f.grad ? `<defs><linearGradient id="${uid}r" x1="0" y1="0" x2="1" y2="1">${f.grad.map((c,i)=>`<stop offset="${i/(f.grad.length-1)}" stop-color="${c}"/>`).join("")}</linearGradient></defs>` : "";
+  const spots = f.grad ? "" : `<circle cx="82" cy="96" r="9" fill="${f.c}"/><circle cx="120" cy="122" r="12" fill="${f.c}"/><circle cx="94" cy="152" r="8" fill="${f.c}"/><circle cx="125" cy="160" r="6" fill="${f.c}"/><circle cx="72" cy="140" r="6" fill="${f.c}"/>`;
+  return `${defs}<ellipse cx="100" cy="188" rx="44" ry="7" fill="#000" opacity=".3"/>
   <g class="wob">
-    <path d="M100 42 C136 42 152 108 152 136 C152 166 129 186 100 186 C71 186 48 166 48 136 C48 108 64 42 100 42Z" fill="${f.l}" stroke="${f.d}" stroke-width="3.5"/>
-    <circle cx="82" cy="96" r="9" fill="${f.c}"/><circle cx="120" cy="122" r="12" fill="${f.c}"/>
-    <circle cx="94" cy="152" r="8" fill="${f.c}"/><circle cx="125" cy="160" r="6" fill="${f.c}"/><circle cx="72" cy="140" r="6" fill="${f.c}"/>
+    <path d="M100 42 C136 42 152 108 152 136 C152 166 129 186 100 186 C71 186 48 166 48 136 C48 108 64 42 100 42Z" fill="${fill}" stroke="${f.d}" stroke-width="3.5"/>
+    ${spots}
     <ellipse cx="80" cy="72" rx="7" ry="12" fill="#fff" opacity=".6" transform="rotate(25 80 72)"/>
     ${cr}
-  </g>`;
+  </g>${f.rare ? sparkle(40,70,9,0)+sparkle(160,60,7,.6)+sparkle(165,150,8,1.1) : ""}`;
 }
 
 function drawMon(m){
@@ -578,18 +580,17 @@ function drawMon(m){
   const S = [null,{cy:134,rx:40,ry:36},{cy:128,rx:48,ry:44},{cy:122,rx:55,ry:51},{cy:120,rx:58,ry:54}][st];
   const {cy, rx, ry} = S, ty = cy-ry;
   const ink = "#2b2233";
+  const BF = f.grad ? `url(#${uid}r)` : f.c;
   const stroke = `stroke="${f.d}" stroke-width="3.5" stroke-linejoin="round"`;
   const geom = a => p.shape===0 ? `<ellipse cx="100" cy="${cy}" rx="${rx}" ry="${ry}" ${a}/>`
     : p.shape===1 ? `<path d="M100 ${ty} C${100+rx*.8} ${ty} ${100+rx*1.08} ${cy+ry*.85} 100 ${cy+ry} C${100-rx*1.08} ${cy+ry*.85} ${100-rx*.8} ${ty} 100 ${ty}Z" ${a}/>`
     : `<rect x="${100-rx}" y="${ty}" width="${rx*2}" height="${ry*2}" rx="${rx*.62}" ${a}/>`;
   let back = "", front = "";
 
-  // 覚醒オーラ
   if(st===4){
-    let rays = ""; for(let i=0;i<12;i++){ const a = i*30; rays += `<path d="M100 115 L94 18 L106 18Z" fill="${f.c}" opacity=".22" transform="rotate(${a} 100 115)"/>`; }
+    let rays = ""; for(let i=0;i<12;i++) rays += `<path d="M100 115 L94 18 L106 18Z" fill="${f.c}" opacity=".22" transform="rotate(${i*30} 100 115)"/>`;
     back += `<circle cx="100" cy="115" r="92" fill="url(#${uid}g)"/><g class="spin">${rays}</g>`;
   }
-  // 羽
   if(p.wings===1){
     const x = 100-rx*.55, y = cy-ry*.35;
     const w = `<path d="M${x} ${y} L${x-58} ${y-46} L${x-46} ${y-12} L${x-64} ${y+2} L${x-40} ${y+12} L${x-48} ${y+28} L${x} ${y+22}Z" fill="${f.d}" stroke="${f.d}" stroke-width="3" stroke-linejoin="round" opacity=".9"/>`;
@@ -599,7 +600,6 @@ function drawMon(m){
     const w = [-30,-10,10].map((r,i)=>`<ellipse cx="${x-30+i*4}" cy="${y-8+i*14}" rx="32" ry="11" transform="rotate(${r} ${x} ${y})" fill="#fff" stroke="${f.d}" stroke-width="2.5"/>`).join("");
     back += w + MIR(w);
   }
-  // しっぽ
   if(p.tail===1){
     const x0 = 100+rx*.6, y0 = cy+ry*.55;
     back += `<path d="M${x0} ${y0} Q${x0+44} ${y0+10} ${x0+40} ${y0-30}" stroke="${f.d}" stroke-width="15" fill="none" stroke-linecap="round"/>
@@ -608,33 +608,31 @@ function drawMon(m){
   } else if(p.tail===2){
     back += `<circle cx="${100+rx*.9}" cy="${cy+ry*.55}" r="13" fill="${f.l}" ${stroke}/>`;
   }
-  // 耳
   const ex = 100-rx*.55, ey = ty+ry*.2;
-  if(p.ears===1){ const e = `<path d="M${ex-17} ${ey+12} L${ex-8} ${ey-30} L${ex+15} ${ey+2}Z" fill="${f.c}" ${stroke}/><path d="M${ex-10} ${ey+4} L${ex-7} ${ey-16} L${ex+4} ${ey}Z" fill="#ff9fb8"/>`; back += e + MIR(e); }
-  if(p.ears===2){ const e = `<ellipse cx="${ex}" cy="${ey-26}" rx="10" ry="30" transform="rotate(-14 ${ex} ${ey})" fill="${f.c}" ${stroke}/><ellipse cx="${ex}" cy="${ey-24}" rx="4.5" ry="20" transform="rotate(-14 ${ex} ${ey})" fill="#ff9fb8"/>`; back += e + MIR(e); }
-  if(p.ears===3){ const e = `<circle cx="${ex}" cy="${ey-6}" r="16" fill="${f.c}" ${stroke}/><circle cx="${ex}" cy="${ey-6}" r="8" fill="${f.l}"/>`; back += e + MIR(e); }
-  // 角
+  if(p.ears===1){ const e = `<path d="M${ex-17} ${ey+12} L${ex-8} ${ey-30} L${ex+15} ${ey+2}Z" fill="${BF}" ${stroke}/><path d="M${ex-10} ${ey+4} L${ex-7} ${ey-16} L${ex+4} ${ey}Z" fill="#ff9fb8"/>`; back += e + MIR(e); }
+  if(p.ears===2){ const e = `<ellipse cx="${ex}" cy="${ey-26}" rx="10" ry="30" transform="rotate(-14 ${ex} ${ey})" fill="${BF}" ${stroke}/><ellipse cx="${ex}" cy="${ey-24}" rx="4.5" ry="20" transform="rotate(-14 ${ex} ${ey})" fill="#ff9fb8"/>`; back += e + MIR(e); }
+  if(p.ears===3){ const e = `<circle cx="${ex}" cy="${ey-6}" r="16" fill="${BF}" ${stroke}/><circle cx="${ex}" cy="${ey-6}" r="8" fill="${f.l}"/>`; back += e + MIR(e); }
   if(p.horns===1) back += `<path d="M90 ${ty+10} L100 ${ty-30} L110 ${ty+10}Z" fill="#fff4d6" ${stroke}/>`;
   if(p.horns===2){ const h = `<path d="M${100-rx*.38} ${ty+10} Q${100-rx*.55} ${ty-20} ${100-rx*.2} ${ty-30} Q${100-rx*.28} ${ty-10} ${100-rx*.14} ${ty+8}Z" fill="#fff4d6" ${stroke}/>`; back += h + MIR(h); }
-  // 頭の飾り（属性）
   const kAcc = [0,.85,1,1.15,1][st];
   const accEl = st===4 ? `<g transform="translate(${100+rx*.62} ${ty+ry*.22}) scale(.75)">${ACC[f.acc]}</g>`
               : (p.horns===1 ? "" : `<g transform="translate(100 ${ty-6}) scale(${kAcc})">${ACC[f.acc]}</g>`);
 
-  // 体
-  let body = geom(`fill="${f.c}" ${stroke}`);
+  // 体（陰影つき）
+  let body = geom(`fill="${BF}" ${stroke}`);
   let inside = "";
   if(p.pat===3) inside += `<ellipse cx="100" cy="${cy+ry*.45}" rx="${rx*.64}" ry="${ry*.55}" fill="${f.l}"/>`;
   else inside += `<ellipse cx="100" cy="${cy+ry*.55}" rx="${rx*.46}" ry="${ry*.38}" fill="${f.l}"/>`;
   if(p.pat===1) inside += `<circle cx="${100-rx*.5}" cy="${ty+ry*.38}" r="${rx*.12}" fill="${f.d}" opacity=".28"/><circle cx="${100+rx*.55}" cy="${ty+ry*.55}" r="${rx*.09}" fill="${f.d}" opacity=".28"/><circle cx="${100+rx*.25}" cy="${ty+ry*.12}" r="${rx*.07}" fill="${f.d}" opacity=".28"/>`;
   if(p.pat===2) inside += [-1,0,1].map(k=>`<path d="M${100+k*rx*.28} ${ty-2} L${100+k*rx*.32} ${ty+ry*.22}" stroke="${f.d}" stroke-width="6" stroke-linecap="round" opacity=".3"/>`).join("");
+  if(f.stars) inside += [[.4,.3],[-.45,.2],[.15,-.1],[-.2,.5],[.55,.6]].map(([a,b])=>`<circle cx="${100+rx*a}" cy="${cy+ry*b}" r="2.2" fill="#fff" opacity=".9"/>`).join("");
+  inside += `<ellipse cx="${100+rx*.45}" cy="${cy+ry*.6}" rx="${rx*.95}" ry="${ry*.55}" fill="${f.d}" opacity=".16"/>`;
+  inside += `<ellipse cx="${100-rx*.42}" cy="${ty+ry*.32}" rx="${rx*.26}" ry="${ry*.14}" fill="#fff" opacity=".4" transform="rotate(-28 ${100-rx*.42} ${ty+ry*.32})"/>`;
   body += `<g clip-path="url(#${uid}c)">${inside}</g>` + geom(`fill="none" ${stroke}`);
 
-  // 足・腕
   if(st>=2){ const ft = `<ellipse cx="${100-rx*.45}" cy="${cy+ry-2}" rx="${rx*.22}" ry="8" fill="${f.d}"/>`; front += ft + MIR(ft); }
-  if(st>=3){ const ar = `<ellipse cx="${100-rx+2}" cy="${cy+ry*.22}" rx="9" ry="16" transform="rotate(25 ${100-rx+2} ${cy+ry*.22})" fill="${f.c}" ${stroke}/>`; front += ar + MIR(ar); }
+  if(st>=3){ const ar = `<ellipse cx="${100-rx+2}" cy="${cy+ry*.22}" rx="9" ry="16" transform="rotate(25 ${100-rx+2} ${cy+ry*.22})" fill="${BF}" ${stroke}/>`; front += ar + MIR(ar); }
 
-  // 目
   const er = st===1 ? rx*.19 : rx*.155, eyX = rx*.36, eyY = cy-ry*.18;
   const eye = (x, side) => {
     if(p.eyes===0) return `<circle cx="${x}" cy="${eyY}" r="${er}" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="${x}" cy="${eyY+1}" r="${er*.62}" fill="${ink}"/><circle cx="${x-er*.22}" cy="${eyY-er*.25}" r="${er*.24}" fill="#fff"/>`;
@@ -643,16 +641,13 @@ function drawMon(m){
     return `<circle cx="${x}" cy="${eyY+2}" r="${er*.82}" fill="${ink}"/><circle cx="${x-er*.2}" cy="${eyY-er*.1}" r="${er*.26}" fill="#fff"/><path d="M${x-er*1.1*side} ${eyY-er*1.25} L${x+er*1.1*side} ${eyY-er*.55}" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>`;
   };
   front += eye(100-eyX, -1) + eye(100+eyX, 1);
-  // ほっぺ
   front += `<ellipse cx="${100-rx*.62}" cy="${cy+ry*.06}" rx="${er*.85}" ry="${er*.5}" fill="#ff7fa0" opacity=".45"/><ellipse cx="${100+rx*.62}" cy="${cy+ry*.06}" rx="${er*.85}" ry="${er*.5}" fill="#ff7fa0" opacity=".45"/>`;
-  // 口
   const my = cy+ry*.1;
   if(p.mouth===0) front += `<path d="M92 ${my} Q100 ${my+9} 108 ${my}" stroke="${ink}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
   if(p.mouth===1) front += `<path d="M91 ${my} Q100 ${my+9} 109 ${my}" stroke="${ink}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M95 ${my+3} L98 ${my+4} L96.5 ${my+9}Z" fill="#fff" stroke="${ink}" stroke-width="1.2"/>`;
   if(p.mouth===2) front += `<ellipse cx="100" cy="${my+3}" rx="6" ry="7" fill="#7a2b3a" stroke="${ink}" stroke-width="2.5"/><ellipse cx="100" cy="${my+6}" rx="3.5" ry="2.5" fill="#ff8fa3"/>`;
   if(p.mouth===3) front += `<path d="M89 ${my} Q94.5 ${my+7} 100 ${my} Q105.5 ${my+7} 111 ${my}" stroke="${ink}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
 
-  // 覚醒：ネクタイと王冠
   if(st===4){
     const y = cy+ry*.3;
     front += `<path d="M95 ${y} L105 ${y} L103 ${y+7} L97 ${y+7}Z" fill="#c0392b" stroke="${ink}" stroke-width="2"/>
@@ -661,36 +656,31 @@ function drawMon(m){
     front += `<g transform="translate(100 ${ty+6})"><path d="M-20 0 L-20 -18 L-10 -8 L0 -24 L10 -8 L20 -18 L20 0Z" fill="#ffd34d" stroke="#9a6d00" stroke-width="2.5" stroke-linejoin="round"/>
               <circle cx="0" cy="-8" r="3.5" fill="#e74c3c"/><circle cx="-20" cy="-19" r="3" fill="#fff3b0"/><circle cx="20" cy="-19" r="3" fill="#fff3b0"/><circle cx="0" cy="-25" r="3" fill="#fff3b0"/></g>`;
   }
-  // キラ（色違い）のきらめき
-  let spark = "";
-  if(m.shiny || st===4){
-    const sp = (x,y,s,d) => `<path class="twk" style="animation-delay:${d}s" d="M${x} ${y-s} L${x+s*.25} ${y-s*.25} L${x+s} ${y} L${x+s*.25} ${y+s*.25} L${x} ${y+s} L${x-s*.25} ${y+s*.25} L${x-s} ${y} L${x-s*.25} ${y-s*.25}Z" fill="#fff8c9"/>`;
-    spark = sp(38,60,9,0) + sp(165,48,7,.5) + sp(170,140,8,1) + sp(30,150,6,.8);
-  }
-
+  const spark = (m.shiny || st===4 || f.rare) ? sparkle(38,60,9,0)+sparkle(165,48,7,.5)+sparkle(170,140,8,1)+sparkle(30,150,6,.8) : "";
   const filter = m.shiny ? `style="filter:hue-rotate(150deg) saturate(1.2)"` : "";
-  return `<defs><clipPath id="${uid}c">${geom("")}</clipPath>
+  const grad = f.grad ? `<linearGradient id="${uid}r" x1="0" y1="0" x2="1" y2="1">${f.grad.map((c,i)=>`<stop offset="${i/(f.grad.length-1)}" stop-color="${c}"/>`).join("")}</linearGradient>` : "";
+  return `<defs><clipPath id="${uid}c">${geom("")}</clipPath>${grad}
     <radialGradient id="${uid}g"><stop offset="0" stop-color="${f.c}" stop-opacity=".75"/><stop offset="1" stop-color="${f.c}" stop-opacity="0"/></radialGradient></defs>
     <ellipse cx="100" cy="${cy+ry+8}" rx="${rx*.8}" ry="6" fill="#000" opacity=".3"/>
-    <g ${filter}>${back}
-    <g class="bob">${accEl}${body}${front}</g></g>${spark}`;
+    <g ${filter}>${back}<g class="bob">${accEl}${body}${front}</g></g>${spark}`;
 }
-function svgOf(m, cls=""){
-  return `<svg viewBox="0 0 200 200" width="100%" height="100%" class="${cls}">${m.stage===0 ? drawEgg(m) : drawMon(m)}</svg>`;
+function svgOf(m, extraCls=""){
+  return `<svg viewBox="0 0 200 200" width="100%" height="100%" class="${extraCls}">${m.stage===0 ? drawEgg(m) : drawMon(m)}</svg>`;
 }
+const famLabel = m => `${FAM[m.fam].nm}タイプ${FAM[m.fam].rare?"（レア）":""}`;
 
-/* ================= 表示 ================= */
+/* ================= 画面 ================= */
 function renderMon(){
-  const M = D.mon, f = FAM[M.fam];
+  const M = partner(), f = FAM[M.fam];
   $("monStage").innerHTML = svgOf(M);
   if(M.stage===0){
-    $("mFam").textContent = `${f.nm}のにおいがする…`;
-    $("mName").textContent = "ふしぎな卵";
-    $("mLv").innerHTML = "たまご";
+    $("mFam").textContent = `${f.nm}のにおいがする…${f.rare?"（レア）":""}`;
+    $("mName").textContent = M.name;
+    $("mLv").textContent = "たまご";
     $("mGauge").style.width = Math.min(100, M.exp/EGG_EXP*100) + "%";
     $("mNext").textContent = `うまれるまで あと ${EGG_EXP-M.exp} EXP`;
   } else {
-    $("mFam").textContent = `${f.nm}タイプ・${STAGE_NM[M.stage]}${M.shiny?"・✨キラ":""}`;
+    $("mFam").textContent = `${famLabel(M)}・${STAGE_NM[M.stage]}${M.shiny?"・✨キラ":""}`;
     $("mName").textContent = M.name;
     $("mLv").innerHTML = `<b>Lv ${M.lv}</b>`;
     const nd = needExp(M.lv);
@@ -701,7 +691,7 @@ function renderMon(){
 }
 let bubbleTimer;
 $("monStage").onclick = () => {
-  const list = D.mon.stage===0 ? TALK_EGG : TALK;
+  const list = partner().stage===0 ? TALK_EGG : TALK;
   const b = $("bubble"); b.textContent = list[rnd(list.length)]; b.style.opacity = 1;
   clearTimeout(bubbleTimer); bubbleTimer = setTimeout(()=> b.style.opacity = 0, 2200);
 };
@@ -715,11 +705,11 @@ function renderRank(){
 }
 
 function missionHTML(it, idx, interactive, showRes){
-  const [txt, why] = POOL[it.lv][it.i];
+  const [txt, why, g] = POOL[it.lv][it.i];
   let res = "";
   if(showRes) res = it.r ? `<div class="res" style="color:var(--good)">◯ できた　+${PTS[it.lv]}pt</div>` : `<div class="res" style="color:var(--sub)">× できなかった</div>`;
   return `<div class="mc ${interactive?"":"locked"}">
-    <span class="lv ${it.lv}">${LV_NAME[it.lv]}　${PTS[it.lv]}pt${it.extra?"　追加":""}</span>
+    <span class="badge b-${it.lv}">${LV_NAME[it.lv]}　${PTS[it.lv]}pt${it.extra?"　追加":""}</span><span class="badge b-g">${GENRE[g]}</span>
     <div class="txt">${txt}</div>
     <div class="why">${why}</div>
     <div class="yn">
@@ -749,7 +739,7 @@ function render(){
     });
     $("submit").disabled = today.list.some(it => it.r===null);
   } else showAfter(false);
-  renderParty(); renderStats();
+  renderWeekly(); renderBox(); renderQuests(); renderStats();
 }
 document.querySelectorAll("[data-add]").forEach(b => b.onclick = () => {
   const today = ensureDay(dayKey(0)), lv = b.dataset.add;
@@ -765,7 +755,7 @@ const MSG = r => r===0 ? "今日は0個。そういう日もあります。明�
 $("submit").onclick = () => {
   const today = D.days[dayKey(0)];
   const beforeTitle = titleIdx(D.pts);
-  const before = clone(D.mon);
+  const before = clone(partner());
   const gain = today.list.reduce((a,it)=> a + (it.r ? PTS[it.lv] : 0), 0);
   today.gain = gain; today.done = true; D.pts += gain;
   if(today.koko == null){
@@ -773,22 +763,27 @@ $("submit").onclick = () => {
     if(!cand.length){ used = []; cand = KOKOROE.map((_,i)=>i); }
     today.koko = cand[rnd(cand.length)]; D.koko = [...used, today.koko];
   }
-  const ev = gainExp(gain);
+  let ev = gainExp(gain);
   today.expMsg = expText(before, gain);
+  ev = ev.concat(checkQuests());
+  // たまに、働きたいモンスターが現れる
+  const c = today.list.filter(it=>it.r).length;
+  const chance = c===0 ? 0 : (c===today.list.length ? .2 : .08);
+  if(Math.random() < chance) ev.push({t:"scout", to:clone(makeMon(rnd(BASE_N), 1, 1+rnd(5))), optional:true});
   ensureDay(dayKey(1));
   save();
   playEvents(ev, () => {
-    render();
+    save(); render();
     showAfter(true, titleIdx(D.pts) > beforeTitle);
     window.scrollTo({top:0, behavior:"smooth"});
   });
 };
 function expText(before, gain){
   if(!gain) return "";
-  const M = D.mon;
-  if(before.stage===0 && M.stage===0) return `卵に +${gain} EXP（うまれるまで あと ${EGG_EXP-M.exp}）`;
-  if(before.stage>0 && M.stage>0 && before.fam===M.fam) return before.lv===M.lv ? `${M.name}に +${gain} EXP` : `${M.name}に +${gain} EXP　Lv${before.lv} → Lv${M.lv}`;
-  return `モンスターに +${gain} EXP`;
+  const M = partner();
+  if(before.id !== M.id) return `モンスターに +${gain} EXP`;
+  if(M.stage===0) return `卵に +${gain} EXP（うまれるまで あと ${EGG_EXP-M.exp}）`;
+  return before.lv===M.lv ? `${M.name}に +${gain} EXP` : `${M.name}に +${gain} EXP　Lv${before.lv} → Lv${M.lv}`;
 }
 
 function showAfter(fresh, levelUp){
@@ -810,21 +805,91 @@ function showAfter(fresh, levelUp){
   $("resultList").innerHTML = today.list.map((it,i)=>missionHTML(it,i,false,true)).join("");
 }
 
-function renderParty(){
-  $("dexCount").textContent = `図鑑 ${D.seen.length} / ${DEX_TOTAL}　・　仲間 ${D.party.length}匹`;
-  if(!D.party.length){ $("party").innerHTML = `<div class="empty" style="grid-column:1/-1">まだいません。Lv30で覚醒すると、ここに仲間入りします。</div>`; return; }
-  $("party").innerHTML = D.party.map((p,i)=>`<div class="p" data-p="${i}">${svgOf(p)}<b>${p.name}</b>${labelOf(p.awoke||dayKey(0)).replace(/（.）/,"")}</div>`).join("");
-  $("party").querySelectorAll("[data-p]").forEach(el => el.onclick = () => {
-    const p = D.party[+el.dataset.p];
-    showOverlay(`${FAM[p.fam].nm}タイプ・覚醒`, svgOf(p), p.name, true);
-  });
+/* ---------- 今週の重要クエスト ---------- */
+function renderWeekly(){
+  const wk = weekKey();
+  if(!D.weekly[wk]){
+    let cand = WEEKLY.map((_,i)=>i).filter(i=>!D.wUsed.includes(i));
+    if(!cand.length){ D.wUsed = []; cand = WEEKLY.map((_,i)=>i); }
+    const i = cand[rnd(cand.length)]; D.wUsed.push(i);
+    D.weekly[wk] = {i, done:false}; save();
+  }
+  const w = D.weekly[wk];
+  $("wLabel").textContent = `今週の重要クエスト（${labelOf(wk).replace(/（.）/,"")}〜）`;
+  $("wText").textContent = WEEKLY[w.i];
+  $("wBtn").classList.toggle("hidden", w.done);
+  $("wNote").textContent = w.done ? "✅ 今週は達成済み！ 来週の月曜に新しいクエストが届きます" : "達成すると 100pt ＋ 働きたいモンスターが現れる";
+}
+$("wBtn").onclick = () => {
+  showOverlay("重要クエスト", "", `「${WEEKLY[D.weekly[weekKey()].i]}」\nを達成しましたか？`, [
+    {t:"達成した！", fn:() => {
+      const w = D.weekly[weekKey()]; w.done = true; D.weeklyCount++;
+      const beforeTitle = titleIdx(D.pts);
+      D.pts += 100;
+      let ev = [{t:"msg", l1:"重要クエスト達成！", l2:"+100 pt ＆ 相棒に +100 EXP"}];
+      ev = ev.concat(gainExp(100));
+      ev.push({t:"scout", to:clone(makeMon(rnd(BASE_N), 2, 10)), optional:false});
+      ev = ev.concat(checkQuests());
+      save();
+      playEvents(ev, () => { save(); render(); if(titleIdx(D.pts) > beforeTitle) alertTitle(); });
+    }},
+    {t:"まだ", ghost:true, fn:closeOverlay},
+  ]);
+};
+function alertTitle(){
+  const t = TITLES[titleIdx(D.pts)];
+  showOverlay("称 号 昇 格", "👑", `${t[1]}\n${t[2]}`, [{t:"とじる", fn:closeOverlay}]);
+}
+
+/* ---------- 牧場 ---------- */
+function renderBox(){
+  $("dexCount").textContent = `図鑑 ${D.seen.length} / ${DEX_TOTAL}　・　牧場 ${D.box.length}匹`;
+  const order = [...D.box].sort((a,b)=> (b.id===D.partner) - (a.id===D.partner) || (a.stage===4) - (b.stage===4) || b.id - a.id);
+  $("box").innerHTML = order.map(m=>`<div class="p ${m.id===D.partner?"partner":""} ${m.id===fusePick?"pick":""}" data-id="${m.id}">
+      ${m.id===D.partner?'<span class="tag">相棒</span>':""}${svgOf(m)}<b>${m.name}</b>${m.stage===0?"たまご":m.stage===4?"覚醒":"Lv "+m.lv}</div>`).join("");
+  $("box").querySelectorAll("[data-id]").forEach(el => el.onclick = () => boxTap(+el.dataset.id));
+  $("fuseBar").classList.toggle("hidden", fusePick==null);
+  if(fusePick!=null){ const a = D.box.find(m=>m.id===fusePick); $("fuseText").textContent = `合成：${a ? a.name : ""} を選択中。もう1匹えらんでね（Lv10以上）`; }
+}
+$("fuseCancel").onclick = () => { fusePick = null; renderBox(); };
+
+function boxTap(id){
+  const m = D.box.find(x=>x.id===id);
+  if(fusePick!=null && fusePick!==id){
+    const a = D.box.find(x=>x.id===fusePick);
+    if(m.stage<2){ showOverlay("合成できません", svgOf(m), `${m.name}はまだ合成できません\n（Lv10以上・成長期から）`, [{t:"とじる", fn:closeOverlay}]); return; }
+    showOverlay("合成しますか？", `<div style="display:flex;width:100%;height:100%;align-items:center"><div style="flex:1">${svgOf(a)}</div><div style="font-size:28px">＋</div><div style="flex:1">${svgOf(m)}</div></div>`,
+      `${a.name} と ${m.name}\n2匹はいなくなり、レアの卵が1つ生まれます`, [
+      {t:"合成する", fn:() => { const e = fuse(a.id, m.id); fusePick = null; const ev = [e].concat(checkQuests()); save(); playEvents(ev, () => { save(); render(); }); }},
+      {t:"やめる", ghost:true, fn:closeOverlay},
+    ]);
+    return;
+  }
+  const btns = [];
+  if(m.id!==D.partner && m.stage<4) btns.push({t:"相棒にする", fn:() => { D.partner = m.id; save(); closeOverlay(); render(); window.scrollTo({top:0,behavior:"smooth"}); }});
+  if(m.stage>=2 && fusePick==null) btns.push({t:"合成にえらぶ", ghost:true, fn:() => { fusePick = m.id; closeOverlay(); renderBox(); $("boxCard").scrollIntoView({behavior:"smooth"}); }});
+  btns.push({t:"とじる", ghost:true, fn:closeOverlay});
+  const info = m.stage===0 ? `${m.name}\n${FAM[m.fam].nm}のにおいがする…` : `${m.name}　${m.stage===4?"覚醒":"Lv "+m.lv}${m.id===D.partner?"\n（いまの相棒）":m.stage===4?"\n覚醒した仲間。もう成長しません":""}`;
+  showOverlay(m.stage===0 ? "たまご" : `${famLabel(m)}・${STAGE_NM[m.stage]}`, svgOf(m), info, btns);
+}
+
+/* ---------- クエスト一覧 ---------- */
+function renderQuests(){
+  $("quests").innerHTML = QUESTS.map(q => {
+    const idx = D.qDone[q.k] || 0, v = statOf(q.k);
+    if(idx >= q.tiers.length) return `<div class="q"><div class="qt">${q.nm}<span>全部クリア！</span></div></div>`;
+    const goal = q.tiers[idx];
+    return `<div class="q"><div class="qt">${q.nm}　${goal}${q.unit}<span>${Math.min(v,goal)} / ${goal}</span></div>
+      <div class="gauge" style="margin:6px 0 2px"><i style="width:${Math.min(100,v/goal*100)}%"></i></div>
+      <div class="rw">ごほうび：${REWARD_NM[rewardKind(idx)]}</div></div>`;
+  }).join("");
 }
 
 function renderStats(){
   const days = Object.values(D.days).filter(d=>d.done);
   $("sDays").textContent = days.length;
-  $("sDone").textContent = days.reduce((a,d)=>a+d.list.filter(it=>it.r).length,0);
-  $("sBig").textContent = days.reduce((a,d)=>a+d.list.filter(it=>it.r && it.lv==="l").length,0);
+  $("sStreak").textContent = streakNow();
+  $("sDone").textContent = statOf("total");
   let h = "";
   for(let i=-27;i<=0;i++){
     const d = D.days[dayKey(i)];
@@ -841,41 +906,58 @@ $("ladderBtn").onclick = () => {
 };
 
 /* ================= 演出 ================= */
-function showOverlay(l1, svg, l2, withBtn, onNext){
+function showOverlay(l1, stage, l2, btns=[]){
   $("ov").classList.remove("hidden");
-  $("ovL1").textContent = l1; $("ovStage").innerHTML = svg; $("ovL2").textContent = l2;
-  $("ovNext").classList.toggle("hidden", !withBtn);
-  $("ovNext").onclick = () => { if(onNext) onNext(); else $("ov").classList.add("hidden"); };
+  $("ovL1").textContent = l1; $("ovL2").textContent = l2;
+  $("ovStage").innerHTML = stage.startsWith("<") ? stage : `<div style="font-size:90px">${stage}</div>`;
+  $("ovStage").style.display = stage ? "flex" : "none";
+  $("ovBtns").innerHTML = "";
+  btns.forEach(b => {
+    const el = document.createElement("button");
+    el.className = "btn" + (b.ghost ? " ghost" : "");
+    el.textContent = b.t; el.onclick = b.fn;
+    $("ovBtns").appendChild(el);
+  });
 }
+function closeOverlay(){ $("ov").classList.add("hidden"); }
 function flash(){ const f = $("flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); }
+// 光る → 白く光る → 新しい姿、の共通演出
+function transform(l1, fromStage, title, toSvg, l2, btns){
+  showOverlay(l1, fromStage, "", []);
+  setTimeout(() => { flash(); setTimeout(() => showOverlay(title, `<div class="pop" style="width:100%;height:100%">${toSvg}</div>`, l2, btns), 150); }, 1600);
+}
 function playEvents(ev, done){
-  if(!ev.length){ done(); return; }
+  if(!ev.length){ closeOverlay(); done(); return; }
   const e = ev[0], rest = ev.slice(1);
   const next = () => playEvents(rest, done);
-  const close = () => { $("ov").classList.add("hidden"); done(); };
-  const after = rest.length ? next : close;
-  if(e.t==="egg"){
-    showOverlay("どこからか、新しい卵がやってきた！", svgOf(e.to), `${FAM[e.to.fam].nm}のにおいがする…大事に育てよう`, true, after);
-    return;
+  const go = [{t:"つぎへ", fn:next}];
+  if(e.t==="msg") return showOverlay(e.l1, "🎉", e.l2, go);
+  if(e.t==="egg") return showOverlay("どこからか、新しい卵がやってきた！", svgOf(e.to), `${FAM[e.to.fam].nm}のにおいがする…\nこの卵が新しい相棒です`, go);
+  if(e.t==="hatch") return transform("卵がゆれている…！", `<svg viewBox="0 0 200 200" width="100%" height="100%"><g class="wobfast">${drawEgg({...e.to, stage:0, exp:EGG_EXP})}</g></svg>`,
+    "おめでとう！", svgOf(e.to), `${e.to.name}がうまれた！${e.to.shiny?"\n✨めずらしいキラ色！":""}`, go);
+  if(e.t==="evolve") return transform(`${e.from.name}のからだが光りはじめた…！`, svgOf(e.from), "進化！", svgOf(e.to), `${e.to.name}に進化した！`, go);
+  if(e.t==="awaken") return transform(`${e.from.name}から、ものすごいオーラが…！`, svgOf(e.from), "★ 覚 醒 ★", svgOf(e.to), `覚醒！ ${e.to.name}になった！\n牧場で、ずっと社長を支えてくれます`, go);
+  if(e.t==="fuse") return transform(`${e.a.name}と${e.b.name}が\nひとつになっていく…！`,
+    `<div style="display:flex;width:100%;align-items:center"><div style="flex:1">${svgOf(e.a)}</div><div style="flex:1">${svgOf(e.b)}</div></div>`,
+    "合成成功！", svgOf(e.to), `✨レアの卵が生まれた！\n${FAM[e.to.fam].nm}のにおいがする…`, go);
+  if(e.t==="quest"){
+    if(e.kind==="scout") return showOverlay(`クエスト達成！\n${e.title}`, svgOf(e.to), `${e.to.name}が あらわれた！\n社長の下で働きたそうに、こちらを見ている…！`,
+      [{t:"採用する！", fn:() => showOverlay("採用！", svgOf(e.to), `${e.to.name}が\n社長の部下になった！（牧場へ）`, go)}]);
+    return showOverlay(`クエスト達成！\n${e.title}`, svgOf(e.to), `${e.kind==="rare"?"✨レアの卵":FAM[e.to.fam].nm+"の卵"}をもらった！\n牧場で待っています`, go);
   }
-  const fromSvg = e.t==="hatch" ? `<svg viewBox="0 0 200 200" width="100%" height="100%"><g class="wobfast">${drawEgg({...e.to, stage:0, exp:EGG_EXP})}</g></svg>` : svgOf(e.from);
-  const l1 = e.t==="hatch" ? "卵がゆれている…！"
-    : e.t==="evolve" ? `${e.from.name}のからだが光りはじめた…！`
-    : `${e.from.name}から、ものすごいオーラが…！`;
-  showOverlay(l1, fromSvg, "", false);
-  setTimeout(() => {
-    flash();
-    setTimeout(() => {
-      const l2 = e.t==="hatch" ? `${e.to.name}がうまれた！${e.to.shiny?"\n✨めずらしいキラ色！":""}`
-        : e.t==="evolve" ? `${e.to.name}に進化した！`
-        : `覚醒！ ${e.to.name}になった！\n仲間に加わりました`;
-      showOverlay(e.t==="awaken" ? "★ 覚 醒 ★" : (e.t==="hatch" ? "おめでとう！" : "進化！"),
-        `<div class="pop" style="width:100%;height:100%">${svgOf(e.to)}</div>`, l2, true, after);
-      $("ovL2").style.whiteSpace = "pre-line";
-    }, 150);
-  }, 1600);
+  if(e.t==="scout"){
+    const hire = () => { const m = e.to; m.id = D.nextId++; D.box.push(m); save();
+      showOverlay("採用！", svgOf(m), `${m.name}が\n社長の部下になった！（牧場へ）`, go); };
+    const btns = [{t:"採用する！", fn:hire}];
+    if(e.optional) btns.push({t:"今回は見送る", ghost:true, fn:() => showOverlay("", svgOf(e.to), `${e.to.name}は\nさびしそうに去っていった…`, go)});
+    return showOverlay(`おや…？\n${e.to.name}が あらわれた！`, svgOf(e.to), "社長の下で働きたそうに、こちらを見ている…！", btns);
+  }
+  next();
 }
 
+/* ================= はじめ ================= */
+D = load();
+if(!partner()){ const egg = makeMon(baseFam(),0); D.box.push(egg); D.partner = egg.id; }
 render();
 </script>
 </body>
