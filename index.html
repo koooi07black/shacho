@@ -351,14 +351,14 @@ const GENRE = {undefined:"社員", k:"お客さん", f:"家族", j:"自分磨き
 
 const TITLES = [
   [0,   "見習い社長",       "ここからが始まり。毎晩の報告が力になります。"],
-  [150, "新米社長",         "社員が「社長、なんか変わった？」と思い始める頃です。"],
-  [400, "頼れる大将",       "困ったときに顔が浮かぶ人になってきました。"],
-  [800, "慕われ社長",       "「この人のために」と思う社員が出てきています。"],
-  [1400,"背中で語る社長",   "言わなくても伝わる。社長の姿が会社の手本です。"],
-  [2200,"町のカリスマ社長", "地元で名前が通る社長。社員の自慢の社長です。"],
-  [3200,"業界のカリスマ社長","同業者が話を聞きに来るレベルです。"],
-  [4500,"伝説のカリスマ社長","もはや社史に残る人。おめでとうございます！"],
-  [7000,"カリスマ会長",     "伝説を超えた先。もう誰も止められません。"],
+  [400, "新米社長",         "社員が「社長、なんか変わった？」と思い始める頃です。"],
+  [1000, "頼れる大将",       "困ったときに顔が浮かぶ人になってきました。"],
+  [2000, "慕われ社長",       "「この人のために」と思う社員が出てきています。"],
+  [3500,"背中で語る社長",   "言わなくても伝わる。社長の姿が会社の手本です。"],
+  [5500,"町のカリスマ社長", "地元で名前が通る社長。社員の自慢の社長です。"],
+  [8000,"業界のカリスマ社長","同業者が話を聞きに来るレベルです。"],
+  [11000,"伝説のカリスマ社長","もはや社史に残る人。おめでとうございます！"],
+  [16000,"カリスマ会長",     "伝説を超えた先。もう誰も止められません。"],
 ];
 
 const KOKOROE = [
@@ -423,7 +423,7 @@ const BASE_N = 8, RARE_N = FAM.length - BASE_N;
 const DEX_TOTAL = FAM.reduce((a,f)=>a+f.names.flat().length,0);
 const STAGE_NM = ["たまご","ベビー","成長期","成熟期","覚醒"];
 const EGG_EXP = 80;
-const needExp = lv => 20 + lv*2;
+const needExp = lv => 30 + lv*4; // 覚醒（Lv30）まで約1か月
 const EVO_LV = {10:2, 20:3, 30:4};
 
 const TALK = [
@@ -1074,7 +1074,7 @@ function statPoints(){
   p.uts += (D.weeklyCount||0)*4; p.jin += (D.weeklyCount||0)*2;
   return p;
 }
-function lvOf(pt){ let lv = 1, need = 4; while(pt >= need){ pt -= need; lv++; need = 4 + lv*2; } return {lv, cur:pt, need}; }
+function lvOf(pt){ let lv = 1, need = 14; while(pt >= need){ pt -= need; lv++; need = 8 + lv*6; } return {lv, cur:pt, need}; } // Lv2まで約1週間、Lv5で約2か月、Lv10で約8か月
 function renderStatus(){
   const p = statPoints(), L = STATS.map(s=>lvOf(p[s.k]));
   const cx = 110, cy = 100, R = 68, n = STATS.length, maxLv = Math.max(3, ...L.map(l=>l.lv)) + 1;
@@ -1085,7 +1085,7 @@ function renderStatus(){
     const [lx,ly] = pt(i,R+17); s += `<text x="${lx}" y="${ly+5}" text-anchor="middle" font-size="13" fill="#3a2410">${st.nm} ${L[i].lv}</text>`; });
   s += `<polygon points="${STATS.map((_,i)=>pt(i, R*Math.max(.08,(L[i].lv-1+L[i].cur/L[i].need)/maxLv)).join(",")).join(" ")}" fill="rgba(240,168,24,.45)" stroke="#d9412f" stroke-width="2.5" stroke-linejoin="round"/>`;
   $("radar").innerHTML = s;
-  $("statRows").innerHTML = STATS.map((st,i)=>`<div class="srow"><span class="n">${st.nm}</span><div class="gauge"><i style="width:${L[i].cur/L[i].need*100}%"></i></div><span class="lvt">Lv ${L[i].lv}</span></div><div class="sdesc">${st.desc}</div>`).join("");
+  $("statRows").innerHTML = STATS.map((st,i)=>`<div class="srow"><span class="n">${st.nm}</span><div class="gauge"><i style="width:${L[i].cur/L[i].need*100}%"></i></div><span class="lvt">Lv ${L[i].lv}</span></div><div class="sdesc">${st.desc}（次のLvまで あと ${L[i].need-L[i].cur}）</div>`).join("");
 }
 
 /* ---------- あなたがやってきたこと ---------- */
