@@ -63,6 +63,18 @@
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4%)}}
   @keyframes shake{0%{transform:translateX(-4%)}50%{transform:translateX(4%)}100%{transform:translateX(-4%)}}
 
+  .srow{display:flex;align-items:center;gap:8px;margin:8px 0 2px}
+  .srow .n{width:72px;font-size:16px}
+  .srow .gauge{flex:1;margin:0}
+  .srow .lvt{width:50px;text-align:right;color:var(--red);font-size:15px}
+  .sdesc{font-size:11px;color:var(--sub);margin-left:80px;line-height:1.3}
+  .deed{display:flex;justify-content:space-between;padding:6px 0;border-bottom:2px dashed #d9bf8c;font-size:15px}
+  .deed b{color:var(--red);font-size:18px}
+  .logi{font-size:13px;padding:4px 0;border-bottom:1px dotted #d9bf8c;line-height:1.4}
+  .logi span{color:var(--sub);margin-right:6px}
+  .ckrow{display:flex;gap:4px;align-items:flex-end;height:70px;margin-top:8px}
+  .ckrow div{flex:1;background:#ffcf3f;border:2px solid var(--line);border-bottom:none;position:relative}
+  .ckrow div span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px}
   .hearts{font-size:13px;color:#e0523f;letter-spacing:1px}
   /* おたのしみ・スタンプ・図鑑 */
   .nx{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:2px dashed #d9bf8c;font-size:15px;line-height:1.4}
@@ -189,6 +201,14 @@
     </div>
   </div>
 
+  <!-- カリスマ・ステータス -->
+  <div class="card">
+    <h2>カリスマ・ステータス</h2>
+    <div class="sub" style="font-size:12px">やった行動が、そのまま5つの力になって積み上がります</div>
+    <svg id="radar" viewBox="0 0 220 190" style="width:100%;max-width:300px;display:block;margin:4px auto"></svg>
+    <div id="statRows"></div>
+  </div>
+
   <!-- 次のおたのしみ -->
   <div class="card">
     <h2>次のおたのしみ</h2>
@@ -218,6 +238,7 @@
       <div class="big pop" id="gain"></div>
       <div class="msg" id="gainMsg"></div>
       <div class="sub" id="expMsg" style="margin-top:8px"></div>
+      <div id="statGain" style="margin-top:8px;font-size:15px;color:var(--red)"></div>
     </div>
     <div class="card celebrate levelup hidden" id="levelup">
       <div class="lu">称 号 昇 格</div>
@@ -278,6 +299,20 @@
     <h2>クエスト</h2>
     <div class="sub" style="font-size:12px">達成すると卵やモンスターがもらえる</div>
     <div id="quests"></div>
+  </div>
+
+  <!-- 変化チェック -->
+  <div class="card">
+    <h2>変化チェック（月1回・30秒）</h2>
+    <div class="sub" style="font-size:12px">ポイントではなく、実際の毎日が変わってきたかを確かめます</div>
+    <div id="checkBody"></div>
+  </div>
+
+  <!-- やってきたこと -->
+  <div class="card">
+    <h2>あなたがやってきたこと</h2>
+    <div class="sub" style="font-size:12px">カリスマは、この積み重ねでできています</div>
+    <div id="deeds"></div>
   </div>
 
   <!-- 記録 -->
@@ -916,6 +951,7 @@ function renderNext(){
   QUESTS.forEach(q => { const idx = D.qDone[q.k]||0; if(idx>=q.tiers.length) return; const v = statOf(q.k), g = q.tiers[idx];
     const ratio = v/g; if(!best || ratio>best.ratio) best = {q, left:g-v, ratio, kind:rewardKind(idx)}; });
   if(best) items.push(["📜", `クエスト「${best.q.nm}」あと ${best.left}${best.q.unit} で ${REWARD_NM[best.kind]}`]);
+  if((D.checks||[]).length && checkDue()) items.unshift(["📋", "今日は月1回の「変化チェック」の日です（30秒）"]);
   if(D.chal) items.push(["🏆", `チャレンジ「${CHALLENGE[D.chal.i][0]}」でレアの卵 確定`]);
   const w = D.weekly[weekKey()];
   if(w && !w.done) items.push(["⚔️", "今週の重要クエストで、モンスター採用のチャンス"]);
@@ -978,7 +1014,7 @@ function missionHTML(it, idx, interactive, showRes){
   let res = "";
   if(showRes) res = it.r ? `<div class="res" style="color:var(--good)">◯ できた　+${PTS[it.lv]}pt</div>` : `<div class="res" style="color:var(--sub)">× できなかった</div>`;
   return `<div class="mc ${interactive?"":"locked"}">
-    <span class="badge b-${it.lv}">${LV_NAME[it.lv]}　${PTS[it.lv]}pt${it.extra?"　追加":""}</span><span class="badge b-g">${GENRE[g]}</span>
+    <span class="badge b-${it.lv}">${LV_NAME[it.lv]}　${PTS[it.lv]}pt${it.extra?"　追加":""}</span><span class="badge b-g">${gainText(it)}</span>
     <div class="txt">${txt}</div>
     <div class="why">${why}</div>
     ${it.lv==="h" ? `<div class="why" style="color:var(--red)">🥚 クリアすると、ときどき卵が見つかる</div>` : ""}
@@ -1010,6 +1046,100 @@ function render(){
     $("submit").disabled = today.list.some(it => it.r===null);
   } else showAfter(false);
   renderWeekly(); renderChallenge(); renderBox(); renderQuests(); renderStats(); renderStamps(); renderNext();
+  renderStatus(); renderDeeds(); renderCheck();
+}
+
+/* ---------- カリスマ・ステータス ---------- */
+const STATS = [
+  {k:"jin",  nm:"人望",     desc:"社員に慕われ、ついてきてもらう力"},
+  {k:"shin", nm:"信頼",     desc:"お客さん・取引先から頼られる力"},
+  {k:"kat",  nm:"家庭力",   desc:"家族を大事にし、支え合う力"},
+  {k:"ji",   nm:"自己管理", desc:"体・時間・心を整える力"},
+  {k:"uts",  nm:"器",       desc:"難しいことから逃げない度量"},
+];
+const STAT_NM = Object.fromEntries(STATS.map(s=>[s.k,s.nm]));
+const G2S = {undefined:"jin", k:"shin", f:"kat", j:"ji"};
+const LVPT = {h:1, s:1, m:2, l:3};
+function gainsOf(it){
+  const g = POOL[it.lv][it.i][2], out = {};
+  out[G2S[g]] = LVPT[it.lv];
+  if(it.lv==="l") out.uts = (out.uts||0) + 2;
+  return out;
+}
+const gainText = it => Object.entries(gainsOf(it)).map(([k,v])=>`${STAT_NM[k]} +${v}`).join("・");
+function statPoints(){
+  const p = {jin:0, shin:0, kat:0, ji:0, uts:0};
+  Object.values(D.days).forEach(d => { if(!d.done) return; d.list.forEach(it => { if(!it.r) return; const g = gainsOf(it); for(const k in g) p[k] += g[k]; }); });
+  p.uts += (D.chalCount||0)*6;   p.ji  += (D.chalCount||0)*3;
+  p.uts += (D.weeklyCount||0)*4; p.jin += (D.weeklyCount||0)*2;
+  return p;
+}
+function lvOf(pt){ let lv = 1, need = 4; while(pt >= need){ pt -= need; lv++; need = 4 + lv*2; } return {lv, cur:pt, need}; }
+function renderStatus(){
+  const p = statPoints(), L = STATS.map(s=>lvOf(p[s.k]));
+  const cx = 110, cy = 100, R = 68, n = STATS.length, maxLv = Math.max(3, ...L.map(l=>l.lv)) + 1;
+  const pt = (i,r) => { const a = -Math.PI/2 + i*2*Math.PI/n; return [cx + r*Math.cos(a), cy + r*Math.sin(a)]; };
+  let s = "";
+  [.25,.5,.75,1].forEach(f => s += `<polygon points="${STATS.map((_,i)=>pt(i,R*f).join(",")).join(" ")}" fill="${f===1?"#fffdf4":"none"}" stroke="#d9bf8c" stroke-width="1.5"/>`);
+  STATS.forEach((st,i) => { const [x,y] = pt(i,R); s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#d9bf8c"/>`;
+    const [lx,ly] = pt(i,R+17); s += `<text x="${lx}" y="${ly+5}" text-anchor="middle" font-size="13" fill="#3a2410">${st.nm} ${L[i].lv}</text>`; });
+  s += `<polygon points="${STATS.map((_,i)=>pt(i, R*Math.max(.08,(L[i].lv-1+L[i].cur/L[i].need)/maxLv)).join(",")).join(" ")}" fill="rgba(240,168,24,.45)" stroke="#d9412f" stroke-width="2.5" stroke-linejoin="round"/>`;
+  $("radar").innerHTML = s;
+  $("statRows").innerHTML = STATS.map((st,i)=>`<div class="srow"><span class="n">${st.nm}</span><div class="gauge"><i style="width:${L[i].cur/L[i].need*100}%"></i></div><span class="lvt">Lv ${L[i].lv}</span></div><div class="sdesc">${st.desc}</div>`).join("");
+}
+
+/* ---------- あなたがやってきたこと ---------- */
+function renderDeeds(){
+  const c = {jin:0, shin:0, kat:0, ji:0}; let big = 0; const log = [];
+  Object.keys(D.days).sort().reverse().forEach(k => { const d = D.days[k]; if(!d.done) return;
+    d.list.forEach(it => { if(!it.r) return; c[G2S[POOL[it.lv][it.i][2]]]++; if(it.lv==="l") big++; log.push([k, POOL[it.lv][it.i][0]]); }); });
+  if(!log.length && !(D.chalCount||0)){ $("deeds").innerHTML = `<div class="sub" style="padding:8px 0">最初の報告をすると、ここに行動が積み上がっていきます。</div>`; return; }
+  const rows = [["社員のための行動", c.jin], ["お客さん・取引先への行動", c.shin], ["家族のための行動", c.kat], ["自分を整えた行動", c.ji], ["勇気がいる「大」の行動", big], ["やりきったチャレンジ", D.chalCount||0]];
+  $("deeds").innerHTML = rows.map(([t,v])=>`<div class="deed"><span>${t}</span><span><b>${v}</b> 回</span></div>`).join("")
+    + `<div class="sub" style="margin-top:10px">最近やったこと</div>`
+    + log.slice(0,8).map(([k,t])=>`<div class="logi"><span>${+k.slice(5,7)}/${+k.slice(8)}</span>${t}</div>`).join("");
+}
+
+/* ---------- 変化チェック（月1回） ---------- */
+const CHECKQ = [
+  "社員から話しかけられることが増えた",
+  "社員が自分から意見や報告をしてくれる",
+  "お客さんや取引先から頼られていると感じる",
+  "家族との会話や笑顔が増えた",
+  "イライラが減って、自分に自信がある",
+];
+const daysBetween = (a,b) => Math.round((new Date(b) - new Date(a)) / 86400000);
+function checkDue(){ D.checks = D.checks || []; const last = D.checks[D.checks.length-1]; return !last || daysBetween(last.t, dayKey(0)) >= 28; }
+function renderCheck(){
+  D.checks = D.checks || [];
+  const last = D.checks[D.checks.length-1], due = checkDue();
+  let h = "";
+  if(D.checks.length){
+    const hist = D.checks.slice(-6);
+    h += `<div class="ckrow">${hist.map(c=>`<div style="height:${c.s/25*100}%"><span>${c.s}</span></div>`).join("")}</div>`
+       + `<div style="display:flex;gap:4px">${hist.map(c=>`<div style="flex:1;text-align:center;font-size:11px;color:var(--sub)">${+c.t.slice(5,7)}月</div>`).join("")}</div>`;
+    if(D.checks.length>=2){ const f = D.checks[0].s, d = last.s - f; h += `<div style="margin-top:6px;font-size:15px">はじめ ${f}点 → いま ${last.s}点　<b style="color:var(--red)">${d>=0?"+":""}${d}</b></div>`; }
+  }
+  if(due) h += `<div class="sub" style="margin-top:6px">${D.checks.length ? "前回から4週間たちました。今の様子をチェックしましょう。" : "1回目は「今の自分」を記録します。来月から、変化が比べられます。"}</div><button class="btn small" id="ckBtn">チェックする（5問・タップだけ）</button>`;
+  else { const nx = new Date(last.t); nx.setDate(nx.getDate()+28); h += `<div class="sub" style="margin-top:6px">次のチェック：${nx.getMonth()+1}月${nx.getDate()}日ごろ</div>`; }
+  $("checkBody").innerHTML = h;
+  if(due) $("ckBtn").onclick = runCheck;
+}
+function runCheck(){
+  const ans = [];
+  const opts = [["とてもそう",5],["わりとそう",4],["ふつう",3],["あまり",2],["ぜんぜん",1]];
+  const step = i => showOverlay(`変化チェック ${i+1} / ${CHECKQ.length}`, "📋", CHECKQ[i], opts.map(([t,v])=>({t, ghost:v!==5, fn:() => {
+    ans.push(v);
+    if(i < CHECKQ.length-1) return step(i+1);
+    const s = ans.reduce((a,b)=>a+b,0), prev = D.checks[D.checks.length-1];
+    D.checks.push({t:dayKey(0), a:ans, s}); save();
+    let msg;
+    if(!prev) msg = `今の自分：${s} / 25点\n来月、どれだけ変わったか比べましょう`;
+    else { const d = s - prev.s;
+      msg = `${s} / 25点（前回 ${prev.s}点 → ${d>=0?"+":""}${d}）\n` + (d>0 ? "まわりの反応が、確実に変わってきています！" : d===0 ? "変化は少しずつ。続けた分だけ、必ず変わります。" : "忙しい時期もあります。1分習慣から立て直しましょう。"); }
+    showOverlay("変化チェック 完了", prev && s>prev.s ? "📈" : "📝", msg, [{t:"とじる", fn:() => { closeOverlay(); render(); }}]);
+  }})));
+  step(0);
 }
 
 /* ---------- チャレンジ（レアの卵 確定） ---------- */
@@ -1057,7 +1187,11 @@ $("submit").onclick = () => {
   const beforeTitle = titleIdx(D.pts);
   const before = clone(partner());
   const gain = today.list.reduce((a,it)=> a + (it.r ? PTS[it.lv] : 0), 0);
+  const sp0 = statPoints();
   today.gain = gain; today.done = true; D.pts += gain;
+  const sp1 = statPoints();
+  today.statMsg = STATS.filter(s=>sp1[s.k]>sp0[s.k]).map(s=>`${s.nm} +${sp1[s.k]-sp0[s.k]}`).join("　");
+  const statUps = STATS.filter(s=>lvOf(sp1[s.k]).lv > lvOf(sp0[s.k]).lv);
   if(today.koko == null){
     let used = D.koko || []; let cand = KOKOROE.map((_,i)=>i).filter(i=>!used.includes(i));
     if(!cand.length){ used = []; cand = KOKOROE.map((_,i)=>i); }
@@ -1086,6 +1220,7 @@ $("submit").onclick = () => {
   today.list.filter(it=>it.r && it.lv==="h").forEach(() => {
     if(Math.random() < .2){ const m = giveReward("egg"); ev.push({t:"msg", l1:"1分習慣のごほうび！", m, l2:`${FAM[m.fam].nm}の卵を見つけた！\n牧場へ送りました`}); }
   });
+  statUps.forEach(s => ev.unshift({t:"msg", l1:"カリスマ・ステータス アップ！", st:"📈", l2:`${s.nm}が Lv${lvOf(sp1[s.k]).lv} に上がった！\n${s.desc}が育っています`}));
   ev = ev.concat(checkQuests());
   // 宝箱（報告したら1個、全部できたらもう1個）
   const done = today.list.filter(it=>it.r).length;
@@ -1118,6 +1253,7 @@ function showAfter(fresh, levelUp){
   $("gain").textContent = "+" + today.gain + " pt";
   $("gainMsg").textContent = `${n}個中 ${c}個 達成。` + MSG(n ? c/n : 0);
   $("expMsg").textContent = today.expMsg || "";
+  $("statGain").textContent = today.statMsg ? "📈 " + today.statMsg : "";
   if(levelUp){
     const t = TITLES[titleIdx(D.pts)];
     $("levelup").classList.remove("hidden"); $("newTitle").textContent = t[1]; $("newTitleMsg").textContent = t[2];
