@@ -245,6 +245,16 @@
     <div class="sub" id="stampNote" style="margin-top:6px"></div>
   </div>
 
+  <!-- チャレンジ -->
+  <div class="card weekly" style="background:#ffe3f3;box-shadow:inset 0 0 0 3px #ffc2e3,0 6px 0 rgba(58,36,16,.35)">
+    <div class="day">🏆 チャレンジ（むずかしいけど、ためになる）</div>
+    <div class="wq" id="cText"></div>
+    <div class="sub" id="cWhy"></div>
+    <div class="sub" style="margin-top:4px;color:var(--red)">何日かかってもOK。達成で ✨レアの卵 確定 ＋ 100pt</div>
+    <button class="btn small" id="cBtn">達成した！</button>
+    <button class="btn ghost small" id="cSwap">別のチャレンジにする</button>
+  </div>
+
   <!-- 今週の重要クエスト -->
   <div class="card weekly">
     <div class="day" id="wLabel">今週の重要クエスト</div>
@@ -906,9 +916,10 @@ function renderNext(){
   QUESTS.forEach(q => { const idx = D.qDone[q.k]||0; if(idx>=q.tiers.length) return; const v = statOf(q.k), g = q.tiers[idx];
     const ratio = v/g; if(!best || ratio>best.ratio) best = {q, left:g-v, ratio, kind:rewardKind(idx)}; });
   if(best) items.push(["📜", `クエスト「${best.q.nm}」あと ${best.left}${best.q.unit} で ${REWARD_NM[best.kind]}`]);
+  if(D.chal) items.push(["🏆", `チャレンジ「${CHALLENGE[D.chal.i][0]}」でレアの卵 確定`]);
   const w = D.weekly[weekKey()];
   if(w && !w.done) items.push(["⚔️", "今週の重要クエストで、モンスター採用のチャンス"]);
-  $("nextList").innerHTML = items.slice(0,4).map(([i,t])=>`<div class="nx"><i>${i}</i><span>${t}</span></div>`).join("");
+  $("nextList").innerHTML = items.slice(0,5).map(([i,t])=>`<div class="nx"><i>${i}</i><span>${t}</span></div>`).join("");
 }
 function renderStamps(){
   $("stamps").innerHTML = [...Array(7)].map((_,i)=>{
@@ -970,6 +981,7 @@ function missionHTML(it, idx, interactive, showRes){
     <span class="badge b-${it.lv}">${LV_NAME[it.lv]}　${PTS[it.lv]}pt${it.extra?"　追加":""}</span><span class="badge b-g">${GENRE[g]}</span>
     <div class="txt">${txt}</div>
     <div class="why">${why}</div>
+    ${it.lv==="h" ? `<div class="why" style="color:var(--red)">🥚 クリアすると、ときどき卵が見つかる</div>` : ""}
     <div class="yn">
       <button class="y ${it.r===true?"on":""}" data-idx="${idx}" data-v="1">◯ できた</button>
       <button class="n ${it.r===false?"on":""}" data-idx="${idx}" data-v="0">× できなかった</button>
@@ -997,8 +1009,38 @@ function render(){
     });
     $("submit").disabled = today.list.some(it => it.r===null);
   } else showAfter(false);
-  renderWeekly(); renderBox(); renderQuests(); renderStats(); renderStamps(); renderNext();
+  renderWeekly(); renderChallenge(); renderBox(); renderQuests(); renderStats(); renderStamps(); renderNext();
 }
+
+/* ---------- チャレンジ（レアの卵 確定） ---------- */
+function pickChallenge(){
+  D.chUsed = D.chUsed || [];
+  let cand = CHALLENGE.map((_,i)=>i).filter(i=>!D.chUsed.includes(i) && (!D.chal || i!==D.chal.i));
+  if(!cand.length){ D.chUsed = []; cand = CHALLENGE.map((_,i)=>i).filter(i=>!D.chal || i!==D.chal.i); }
+  const i = cand[rnd(cand.length)]; D.chUsed.push(i);
+  D.chal = {i, from:dayKey(0)};
+}
+function renderChallenge(){
+  if(!D.chal){ pickChallenge(); save(); }
+  const [t, why] = CHALLENGE[D.chal.i];
+  $("cText").textContent = t; $("cWhy").textContent = why;
+}
+$("cSwap").onclick = () => { pickChallenge(); save(); renderChallenge(); };
+$("cBtn").onclick = () => {
+  showOverlay("チャレンジ", "🏆", `「${CHALLENGE[D.chal.i][0]}」\nを達成しましたか？`, [
+    {t:"達成した！", fn:() => {
+      const beforeTitle = titleIdx(D.pts);
+      D.chalCount = (D.chalCount||0) + 1; D.pts += 100;
+      const m = giveReward("rare");
+      let ev = [{t:"msg", l1:"チャレンジ達成！", st:"🏆", l2:"すごい！ +100 pt"},
+                {t:"msg", l1:"ごほうび", m, l2:"✨レアの卵をもらった！\n牧場で待っています"}];
+      ev = ev.concat(checkQuests());
+      pickChallenge(); save();
+      playEvents(ev, () => { save(); render(); if(titleIdx(D.pts) > beforeTitle) alertTitle(); });
+    }},
+    {t:"まだ", ghost:true, fn:closeOverlay},
+  ]);
+};
 document.querySelectorAll("[data-add]").forEach(b => b.onclick = () => {
   const today = ensureDay(dayKey(0)), lv = b.dataset.add;
   today.list.push({lv, i:pick(lv, today.list.filter(x=>x.lv===lv).map(x=>x.i)), r:null, extra:true});
@@ -1040,6 +1082,10 @@ $("submit").onclick = () => {
     if(D.tickets < 3) D.tickets++;
     ev.push({t:"msg", l1:"スタンプカード コンプリート！", m, l2:`${FAM[m.fam].rare?"✨レアの卵":FAM[m.fam].nm+"の卵"}をもらった！\nおやすみ券も1枚もらった`});
   }
+  // 1分習慣のごほうび：1つクリアするごとに20%で卵
+  today.list.filter(it=>it.r && it.lv==="h").forEach(() => {
+    if(Math.random() < .2){ const m = giveReward("egg"); ev.push({t:"msg", l1:"1分習慣のごほうび！", m, l2:`${FAM[m.fam].nm}の卵を見つけた！\n牧場へ送りました`}); }
+  });
   ev = ev.concat(checkQuests());
   // 宝箱（報告したら1個、全部できたらもう1個）
   const done = today.list.filter(it=>it.r).length;
